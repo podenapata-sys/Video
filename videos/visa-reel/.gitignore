@@ -1,0 +1,13 @@
+build/c*.mp4
+build/cs/
+build/*.png
+out/snap*/
+out/render_raw.mp4
+.hyperframes/
+__pycache__/
+
+# client raw footage (customer passports visible) - never commit
+assets/talk.mp4
+build/talk.mp4
+build/vs.trf
+build/whisper_words.json
