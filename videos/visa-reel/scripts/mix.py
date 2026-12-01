@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Mix -> build/mix.wav: cleaned voice (master); ElevenLabs "Approved and On Time" bed ~22 dB under the voice, a further
--4 dB while he speaks, lifted to -9 dB on the CTA card; 1 s fade in, 1.5 s fade out; light SFX; -14 LUFS, TP -1.5."""
+"""Mix -> build/mix.wav: cleaned voice (master); ElevenLabs "Approved and On Time" bed (high-passed at 120 Hz) 8 dB under the voice in
+pauses, 12 dB under while he speaks, 4 dB under on the CTA card; 1 s fade in, 1.5 s fade out; light SFX; -14 LUFS, TP -1.5."""
 import json
 import subprocess
 from pathlib import Path
@@ -24,12 +24,14 @@ tl = json.loads((B / "timeline.json").read_text(encoding="utf-8"))
 N = int(round(tl["total"] * SR))
 voice = dec(B / "voice.wav")[:N]
 voice = np.vstack([voice, np.zeros((N - len(voice), 2), np.float32)])
-bed = dec(ROOT / "assets/music.m4a")[:N]
+raw_bed = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "assets/music.m4a"), "-vn", "-af", "highpass=f=120", "-ac", "2", "-ar", str(SR),
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout     # high-pass keeps the bed's low end off the voice
+bed = np.frombuffer(raw_bed, np.float32).reshape(-1, 2)[:N].copy()
 bed = np.vstack([bed, np.zeros((N - len(bed), 2), np.float32)])
-db = np.full(N, -22.0)
+db = np.full(N, -8.0)
 for l in tl["lines"]:
-    db[int(max(0, l["start"] - 0.1) * SR):int((l["end"] + 0.1) * SR)] = -26.0
-db[int(tl["talk"] * SR):] = -9.0
+    db[int(max(0, l["start"] - 0.1) * SR):int((l["end"] + 0.1) * SR)] = -12.0
+db[int(tl["talk"] * SR):] = -4.0
 k = int(0.25 * SR)
 db = np.convolve(np.pad(db, (k, k), mode="edge"), np.ones(k) / k, mode="same")[k:-k]
 speech = np.concatenate([voice[int(l["start"] * SR):int(l["end"] * SR)] for l in tl["lines"]])
