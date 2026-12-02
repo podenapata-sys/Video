@@ -10,3 +10,5 @@ build/transcribe.log
 build/s*_*.mp4
 build/talk_*.mp4
 build/list_*.txt
+out/.*hf-transaction*/
+out/work-*/
