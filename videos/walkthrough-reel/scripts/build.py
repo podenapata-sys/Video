@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Walkthrough reel -> index.html for one cut (55|30): jump-cut segments with a 4-frame zoom punch + slow push, top-left location
 chips, hook headline, word-by-word subtitles (active word pops + turns yellow; feature words larger yellow, positive words larger
-green; sparse emoji), Bakaina.com watermark, and the listing end card. HyperFrames 0.9.23, one paused GSAP timeline, seek-safe."""
+green; sparse emoji), and the listing end card (no watermark). HyperFrames 0.9.23, one paused GSAP timeline, seek-safe."""
 import json
 import sys
 from pathlib import Path
@@ -17,7 +17,7 @@ POSITIVE = ("সুন্দর", "বিশাল", "প্রশস্ত", "�
 EMOJI = {"গেট": "🚪", "চৌকাঠ": "🚪", "ফ্ল্যাট": "🏠", "বিকেলবেলা": "🌇"}
 LISTING = {"name": "জেড ওয়েল লেক লোটাস", "loc": "এম-ব্লক, বসুন্ধরা আবাসিক এলাকা", "spec": "৪ বেড • ৫ বাথ • ৪ বারান্দা",
            "size": "২,২০০ বর্গফুট", "price": "মোট মূল্য ২ কোটি ৩ লাখ টাকা", "price2": "(গ্যারেজসহ) • ৯,০০০ টাকা/বর্গফুট",
-           "handover": "হস্তান্তর: ২ মাস", "phone": "01713-201960", "page": "Bakaina.com"}
+           "handover": "হস্তান্তর: ২ মাস", "phone": "01713-201960"}
 T = lambda x: f"{x:.3f}"
 html, js = [], []
 
@@ -123,8 +123,6 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#000; }}
 .w {{ display:inline-block; color:#fff; visibility:hidden; {STROKE} transform-origin:50% 70%; }}
 .w.feat {{ color:{YEL}; font-size:78px; }}
 .w.pos {{ color:{GRN}; font-size:78px; }}
-#wm {{ position:absolute; left:40px; bottom:262px; z-index:50; font-family:"Poppins", sans-serif; font-weight:800; font-size:28px; opacity:.6;
-  -webkit-text-stroke:5px #000; paint-order:stroke fill; }}
 #dim {{ position:absolute; inset:0; z-index:44; background:rgba(0,0,0,.45); opacity:0; }}
 #end {{ position:absolute; left:60px; width:960px; top:300px; z-index:45; visibility:hidden; }}
 #ein {{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:44px 40px 40px; border-radius:40px; background:rgba(12,18,28,.78);
@@ -148,7 +146,6 @@ out = f"""<!doctype html>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL:.3f}" data-width="1080" data-height="1920">
 {chr(10).join(html)}
-<div id="wm">{LISTING['page']}</div>
 <audio id="mix" src="build/mix_{CUT}.wav" data-start="0" data-duration="{TOTAL:.3f}" data-track-index="20"></audio>
 </div>
 <script src="media/gsap.min.js"></script>
