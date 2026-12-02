@@ -7,3 +7,6 @@ out/render_raw.mp4
 __pycache__/
 
 build/transcribe.log
+build/s*_*.mp4
+build/talk_*.mp4
+build/list_*.txt
