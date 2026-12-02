@@ -1,7 +1,0 @@
-/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
-  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
-chunk 1/19    0.0s  segs=2
-/usr/local/lib/python3.13/site-packages/whisper/transcribe.py:132: UserWarning: FP16 is not supported on CPU; using FP32 instead
-  warnings.warn("FP16 is not supported on CPU; using FP32 instead")
-chunk 2/19   25.8s  segs=7
-chunk 3/19   53.1s  segs=9

@@ -6,3 +6,4 @@ out/render_raw.mp4
 .hyperframes/
 __pycache__/
 
+build/transcribe.log
