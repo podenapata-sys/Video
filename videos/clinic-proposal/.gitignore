@@ -1,0 +1,6 @@
+build/src/
+build/video.mp4
+build/music.wav
+build/mix.wav
+build/mix_raw.wav
+assets/scene-pack/0[0-5]-*/

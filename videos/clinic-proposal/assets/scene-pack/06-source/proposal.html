@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Clinic Website Proposal</title>
+<link rel="stylesheet" href="fontface.css">
+<style>
+:root{
+  --ink:#0A1222; --ink2:#111C33; --mint:#2EE6B6; --teal:#1FB5C9; --amber:#FFB23E; --coral:#FF6B5B;
+  --text:#F3F6FB; --muted:#9FB0CC; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+body{font-family:'Sora','Hind Siliguri',sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+.bn{font-family:'Hind Siliguri','Sora',sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(1200px 900px at 50% 40%,#13213d 0%,var(--ink) 70%)}
+.grid{position:absolute;inset:0;opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1.6px,transparent 1.7px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(900px 1200px at 50% 45%,#000 30%,transparent 80%)}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+#g1{width:720px;height:720px;background:#1FB5C9;left:-240px;top:120px}
+#g2{width:640px;height:640px;background:#5B5BFF;right:-260px;top:900px;opacity:.35}
+#g3{width:560px;height:560px;background:#FFB23E;left:300px;top:1500px;opacity:.22}
+.scene{position:absolute;inset:0;visibility:hidden}
+.abs{position:absolute}
+.center{left:0;right:0;text-align:center}
+.h1{font-weight:700;line-height:1.18;letter-spacing:-.5px}
+.grad{background:linear-gradient(90deg,var(--mint),var(--teal) 55%,#7AA2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad2{background:linear-gradient(90deg,var(--mint),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:12px 28px;border-radius:999px;font-size:34px;font-weight:600;
+  background:rgba(46,230,182,.12);color:var(--mint);border:2px solid rgba(46,230,182,.35)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 6px rgba(46,230,182,.2)}
+/* ---- scene 1 */
+#q1{top:520px;font-size:86px}
+#q2{top:640px;font-size:150px}
+#search{left:90px;top:960px;width:900px;height:124px;border-radius:62px;background:#fff;display:flex;align-items:center;padding:0 44px;gap:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#search svg{width:50px;height:50px;flex:none}
+#stext{position:relative;font-size:46px;color:#1a2236;white-space:nowrap;font-weight:500}
+#stextIn{display:inline-block;clip-path:inset(0 100% 0 0)}
+#caret{position:absolute;top:6px;width:4px;height:56px;background:#1FB5C9;left:0}
+.res{left:90px;width:900px;height:122px;border-radius:28px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;gap:28px;padding:0 34px}
+.res i{display:block;width:62px;height:62px;border-radius:18px;background:rgba(255,255,255,.12);flex:none}
+.res b{display:block;height:20px;border-radius:10px;background:rgba(255,255,255,.16)}
+.res .ln{flex:1;display:flex;flex-direction:column;gap:16px}
+#r3{border:3px dashed var(--amber);background:rgba(255,178,62,.08)}
+#r3 .q{font-size:46px;font-weight:700;color:var(--amber)}
+/* ---- scene 2 */
+#p1{top:250px;font-size:76px}
+.bub{left:90px;max-width:820px;display:flex;align-items:flex-end;gap:22px}
+.bub .av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#3a4a6b,#25324d);flex:none;display:grid;place-items:center}
+.bub .av svg{width:40px;height:40px;opacity:.7}
+.bub .tx{background:#fff;color:#152037;font-size:52px;font-weight:600;padding:26px 40px;border-radius:44px 44px 44px 10px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.bub small{display:block;font-size:26px;font-weight:500;color:#7c8aa5;margin-top:6px}
+#stamp{left:560px;top:980px;padding:18px 34px;border:5px solid var(--coral);color:var(--coral);border-radius:18px;font-size:46px;font-weight:700;
+  transform:rotate(-8deg);background:rgba(10,18,34,.85)}
+#p2{top:1300px;font-size:60px;padding:0 80px}
+/* ---- phone */
+#phone{left:287px;top:600px;width:506px;height:1093px;border-radius:70px;background:linear-gradient(160deg,#2b3245,#0c0f17 40%,#1b2130);
+  padding:18px;box-shadow:0 60px 120px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.08);visibility:hidden}
+#scr{position:relative;width:470px;height:1057px;border-radius:54px;overflow:hidden;background:#fff}
+#sbar{position:absolute;left:0;right:0;top:0;height:40px;background:#fff;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 40px;
+  font:600 20px 'Sora';color:#111}
+#island{position:absolute;left:50%;top:9px;width:120px;height:30px;margin-left:-60px;border-radius:20px;background:#000;z-index:6}
+#vp{position:absolute;left:0;right:0;top:40px;bottom:0;overflow:hidden}
+#vp img{position:absolute;left:0;top:0;width:470px;display:block}
+#url{left:0;right:0;top:500px;display:flex;justify-content:center;visibility:hidden}
+#url .pill{display:inline-flex;align-items:center;gap:16px;padding:16px 34px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid var(--line);font:600 38px 'Sora'}
+#url svg{width:30px;height:30px}
+.live{font:700 24px 'Sora';color:#0A1222;background:var(--mint);padding:6px 14px;border-radius:10px;letter-spacing:1px}
+#realcap{top:1730px;font-size:38px;color:var(--muted);visibility:hidden}
+#realcap b{color:var(--text)}
+.fchip{padding:20px 30px;border-radius:26px;background:#fff;color:#14203a;font-size:36px;font-weight:700;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  display:flex;align-items:center;gap:16px;visibility:hidden;white-space:nowrap}
+.fchip .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;flex:none}
+.fchip .ic svg{width:34px;height:34px}
+.fchip small{display:block;font-size:26px;font-weight:500;color:#5b6a86}
+/* ---- captions (scene 3/4) */
+#s3t{top:250px}
+#s3t .chip{margin-bottom:26px}
+#s3t .h1{font-size:76px}
+.feat{position:absolute;left:80px;right:80px;top:190px;visibility:hidden}
+.feat .num{font:800 30px 'Sora';color:var(--ink);background:var(--mint);display:inline-block;padding:8px 18px;border-radius:12px;margin-bottom:20px}
+.feat .t{font-size:72px;font-weight:700;line-height:1.15}
+.feat .s{font-size:40px;color:var(--muted);margin-top:14px;font-weight:500}
+/* ---- scene 5 */
+#s5t{top:190px;left:80px;right:80px}
+#s5t .t{font-size:72px;font-weight:700;line-height:1.15;margin-top:22px}
+#s5t .s{font-size:40px;color:var(--muted);margin-top:14px;font-weight:500}
+#win{left:50px;top:640px;width:980px;border-radius:26px;overflow:hidden;background:#eef3f7;box-shadow:0 60px 120px rgba(0,0,0,.6)}
+#win .bar{height:58px;background:#dfe6ee;display:flex;align-items:center;gap:12px;padding:0 24px}
+#win .bar i{width:16px;height:16px;border-radius:50%;background:#ff5f57}
+#win .bar i:nth-child(2){background:#febc2e}#win .bar i:nth-child(3){background:#28c840}
+#win .bar span{margin-left:22px;flex:1;background:#fff;border-radius:10px;font:500 22px 'Sora';color:#556;padding:8px 18px}
+#win .im{height:528px;overflow:hidden;position:relative}
+#win .im img{position:absolute;left:0;top:-84px;width:980px}
+#sample{right:40px;top:700px;font-size:30px;font-weight:700;background:var(--amber);color:#1b1200;padding:10px 22px;border-radius:12px;transform:rotate(3deg)}
+#dphone{left:700px;top:1070px;width:320px;border-radius:44px;background:#10141d;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#dphone .in{border-radius:34px;overflow:hidden;height:640px;position:relative;background:#fff}
+#dphone img{position:absolute;left:0;top:0;width:296px}
+.tick{left:80px;display:flex;align-items:center;gap:20px;font-size:40px;font-weight:600}
+.tick .c{width:58px;height:58px;border-radius:50%;background:rgba(46,230,182,.15);border:2px solid var(--mint);display:grid;place-items:center;flex:none}
+.tick .c svg{width:30px;height:30px}
+/* ---- scene 6 */
+#s6t{top:230px;font-size:80px}
+.card{left:80px;width:920px;min-height:196px;border-radius:34px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;gap:34px;padding:30px 40px}
+.card .ci{width:104px;height:104px;border-radius:30px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(46,230,182,.25),rgba(31,181,201,.15));border:2px solid rgba(46,230,182,.4)}
+.card .ci svg{width:54px;height:54px}
+.card .t{font-size:46px;font-weight:700;line-height:1.2}
+.card .s{font-size:34px;color:var(--muted);margin-top:6px;font-weight:500}
+/* ---- scene 7 */
+#c1{top:300px;font-size:84px}
+#c2{top:405px;font-size:128px}
+#demo{left:90px;top:690px;width:900px;height:170px;border-radius:34px;background:rgba(255,255,255,.07);border:2px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 46px}
+#demo small{display:block;font-size:32px;color:var(--muted);font-weight:600}
+#demo b{display:block;font:700 54px 'Sora';margin-top:4px}
+#demo .arr{width:84px;height:84px;border-radius:50%;background:var(--mint);display:grid;place-items:center}
+#demo .arr svg{width:40px;height:40px}
+#cta{left:90px;top:920px;width:900px;height:330px;border-radius:40px;background:linear-gradient(135deg,#19c48f,#13a6a8 60%,#2a7bd8);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 40px 100px rgba(25,196,143,.35)}
+#cta small{font-size:48px;font-weight:700;color:#eafff7}
+#cta b{font:800 100px 'Sora';letter-spacing:0;color:#fff;margin-top:4px;white-space:nowrap}
+#ring{left:90px;top:920px;width:900px;height:330px;border-radius:40px;border:4px solid var(--mint);opacity:0;visibility:hidden}
+#c3{top:1300px;font-size:42px;color:var(--muted)}
+#brand{left:0;right:0;top:1520px;display:flex;flex-direction:column;align-items:center;gap:18px}
+#brand .row{display:flex;align-items:center;gap:22px}
+#brand .nm{font:700 58px 'Sora'}
+#brand .sub{font-size:34px;color:var(--muted)}
+.mark{width:70px;height:70px}
+#wm{left:0;right:0;top:1846px;text-align:center;font:600 28px 'Sora';color:rgba(255,255,255,.45);letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div>
+  <div class="grid"></div>
+
+  <!-- 1 · hook -->
+  <section class="scene" id="s1">
+    <div class="abs center h1 bn" id="q1">রোগী এখন ক্লিনিক খোঁজে</div>
+    <div class="abs center h1 bn grad" id="q2">মোবাইলে।</div>
+    <div class="abs" id="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1FB5C9" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <div id="stext" class="bn"><span id="stextIn">কাছের ভালো ডেন্টাল ক্লিনিক</span><i id="caret"></i></div>
+    </div>
+    <div class="abs res" id="r1" style="top:1150px"><i></i><div class="ln"><b style="width:62%"></b><b style="width:38%"></b></div></div>
+    <div class="abs res" id="r2" style="top:1296px"><i></i><div class="ln"><b style="width:54%"></b><b style="width:30%"></b></div></div>
+    <div class="abs res" id="r3" style="top:1442px"><i style="background:rgba(255,178,62,.25)"></i><div class="q bn">আপনার ক্লিনিক কি এখানে আছে?</div></div>
+  </section>
+
+  <!-- 2 · problem -->
+  <section class="scene" id="s2">
+    <div class="abs center h1 bn" id="p1">শুধু Facebook পেজ থাকলে…</div>
+    <div class="abs bub bn" id="b1" style="top:470px"><div class="av"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="tx">ভাই, স্কেলিং কত টাকা?<small>এইমাত্র</small></div></div>
+    <div class="abs bub bn" id="b2" style="top:690px"><div class="av"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="tx">আজ কি খোলা আছে?<small>এইমাত্র</small></div></div>
+    <div class="abs bub bn" id="b3" style="top:910px"><div class="av"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="tx">ক্লিনিকটা ঠিক কোথায়?<small>এইমাত্র</small></div></div>
+    <div class="abs bn" id="stamp">একই প্রশ্ন — প্রতিদিন</div>
+    <div class="abs center h1 bn" id="p2">উত্তর দিতে দেরি হলে রোগী চলে যায় <span style="color:var(--amber)">অন্য ক্লিনিকে।</span></div>
+  </section>
+
+  <!-- 3 · reveal caption -->
+  <section class="scene" id="s3">
+    <div class="abs center bn" id="s3t"><span class="chip"><span class="dot"></span>সমাধান</span><div class="h1">আপনার ক্লিনিকের<br><span class="grad">নিজের ওয়েবসাইট</span></div></div>
+  </section>
+
+  <!-- 4 · feature captions -->
+  <div class="feat bn" id="f1"><span class="num">01</span><div class="t">সব চিকিৎসা — ছবি ও বিবরণসহ</div><div class="s">রোগী আগেই বুঝে নেয় কোন সেবা লাগবে</div></div>
+  <div class="feat bn" id="f2"><span class="num">02</span><div class="t">স্বচ্ছ দামের তালিকা</div><div class="s">“কত টাকা?” — উত্তর আগেই ওয়েবসাইটে</div></div>
+  <div class="feat bn" id="f3"><span class="num">03</span><div class="t">খরচের হিসাব নিজেই</div><div class="s">চিকিৎসা বেছে নিলেই আনুমানিক খরচ</div></div>
+  <div class="feat bn" id="f4"><span class="num">04</span><div class="t">অনলাইনে অ্যাপয়েন্টমেন্ট</div><div class="s">বুকিং সরাসরি আপনার WhatsApp-এ</div></div>
+
+  <!-- shared phone -->
+  <div class="abs" id="url"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>omegadentalbd.com<span class="live">LIVE</span></span></div>
+  <div class="abs" id="phone"><div id="scr">
+    <div id="sbar"><span>12:15</span><span>5G ▮▮▮</span></div><div id="island"></div>
+    <div id="vp">
+      <img id="i-hero-bn" src="screens/hero-bn.png">
+      <img id="i-hero-en" src="screens/hero-en.png">
+      <img id="i-services" src="screens/services-bn.png">
+      <img id="i-pricing" src="screens/pricing-bn.png">
+      <img id="i-calc" src="screens/calc-bn.png">
+      <img id="i-book" src="screens/book-bn.png">
+    </div>
+  </div></div>
+  <div class="abs center bn" id="realcap">বাস্তব প্রজেক্ট · <b>Omega Dental, ঢাকা</b></div>
+
+  <div class="abs fchip bn" id="ch-lang" style="left:640px;top:1000px"><span class="ic" style="background:#E7FBF5"><svg viewBox="0 0 24 24" fill="none" stroke="#0E9F7A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span>বাংলা ⇄ English<small>এক ক্লিকে</small></span></div>
+  <div class="abs fchip bn" id="ch-mob" style="left:60px;top:1300px"><span class="ic" style="background:#EAF2FF"><svg viewBox="0 0 24 24" fill="none" stroke="#2A6BD8" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span>মোবাইলে দ্রুত<small>যেকোনো ফোনে</small></span></div>
+  <div class="abs fchip bn" id="ch-book" style="left:560px;top:700px"><span class="ic" style="background:#E7FBF5"><svg viewBox="0 0 24 24" fill="none" stroke="#0E9F7A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><span>নতুন অ্যাপয়েন্টমেন্ট<small>নমুনা রোগী · স্কেলিং</small></span></div>
+
+  <!-- 5 · dashboard -->
+  <section class="scene" id="s5">
+    <div class="abs bn" id="s5t"><span class="chip"><span class="dot"></span>শুধু আপনার জন্য</span><div class="t">মালিকের নিজস্ব ড্যাশবোর্ড</div><div class="s">রোগীর রেকর্ড, পেমেন্ট আর বাকি — এক নজরে</div></div>
+    <div class="abs" id="win"><div class="bar"><i></i><i></i><i></i><span>omegadentalbd.com/dashboard</span></div><div class="im"><img src="screens/dash-desk.png"></div></div>
+    <div class="abs bn" id="sample">নমুনা ডেটা</div>
+    <div class="abs" id="dphone"><div class="in"><img src="screens/dash-phone.png"></div></div>
+    <div class="abs tick bn" id="t1" style="top:1330px"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>বাকির হিসাব অটো</div>
+    <div class="abs tick bn" id="t2" style="top:1440px"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>এক ক্লিকে Excel ব্যাকআপ</div>
+    <div class="abs tick bn" id="t3" style="top:1550px"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>অ্যাপয়েন্টমেন্ট তালিকা</div>
+  </section>
+
+  <!-- 6 · benefits -->
+  <section class="scene" id="s6">
+    <div class="abs center h1 bn" id="s6t">আরও যা <span class="grad">পাচ্ছেন</span></div>
+    <div class="abs card bn" id="k1" style="top:440px"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div><div class="t">ক্লিনিকের নামে নিজস্ব ডোমেইন</div><div class="s">yourclinic.com — মনে রাখা সহজ</div></div></div>
+    <div class="abs card bn" id="k2" style="top:676px"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><div><div class="t">দাম ও লেখা নিজেই বদলান</div><div class="s">কোড ছাড়াই, সহজ এডিটর থেকে</div></div></div>
+    <div class="abs card bn" id="k3" style="top:912px"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4z"/><path d="M4 11h16M8 15h3"/></svg></span><div><div class="t">হোস্টিং খরচ: মাসে ০ টাকা</div><div class="s">শুধু বছরে একবার ডোমেইন রিনিউ</div></div></div>
+    <div class="abs card bn" id="k4" style="top:1148px"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><div class="t">Google-এ খুঁজে পাওয়ার উপযোগী</div><div class="s">SEO-সহ তৈরি, ম্যাপ ও রিভিউ লিংক</div></div></div>
+    <div class="abs card bn" id="k5" style="top:1384px"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#2EE6B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><div class="t">নিরাপদ HTTPS সংযোগ</div><div class="s">দ্রুত লোড হয়, যেকোনো ফোনে</div></div></div>
+  </section>
+
+  <!-- 7 · CTA -->
+  <section class="scene" id="s7">
+    <div class="abs center h1 bn" id="c1">আপনার ক্লিনিককেও</div>
+    <div class="abs center h1 bn grad2" id="c2">অনলাইনে আনুন</div>
+    <div class="abs" id="demo"><div><small class="bn">লাইভ ডেমো দেখুন</small><b>omegadentalbd.com</b></div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <div class="abs" id="ring"></div>
+    <div class="abs" id="cta"><small class="bn">WhatsApp করুন</small><b>01632-932249</b></div>
+    <div class="abs center bn" id="c3">ফ্রি পরামর্শ · কোনো বাধ্যবাধকতা নেই</div>
+    <div class="abs" id="brand"><div class="row">
+      <svg class="mark" viewBox="0 0 64 64"><rect x="6" y="38" width="52" height="14" rx="5" fill="#2EE6B6"/><rect x="12" y="22" width="40" height="13" rx="5" fill="#1FB5C9"/><rect x="18" y="7" width="28" height="12" rx="5" fill="#FFB23E"/></svg>
+      <span class="nm">Future Stack Solutions</span></div><div class="sub bn">ক্লিনিক ও ব্যবসার ওয়েবসাইট · ঢাকা</div></div>
+  </section>
+
+  <div class="abs" id="wm">FUTURE STACK SOLUTIONS</div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+window.__duration = 46;
+
+function build() {
+  // ambient glows across the whole video
+  tl.to('#g1', { x: 260, y: 300, duration: 46, ease: 'sine.inOut' }, 0)
+    .to('#g2', { x: -240, y: -420, duration: 46, ease: 'sine.inOut' }, 0)
+    .to('#g3', { x: -200, y: -300, duration: 46, ease: 'sine.inOut' }, 0);
+
+  // ---------- 1 · hook  0 – 4.8
+  tl.set('#s1', { visibility: 'visible' }, 0)
+    .from('#q1', { y: 60, autoAlpha: 0, duration: .7 }, .15)
+    .from('#q2', { y: 80, autoAlpha: 0, scale: .9, duration: .8 }, .45)
+    .from('#search', { y: 60, autoAlpha: 0, duration: .7 }, 1.0);
+  const tw = $('#stextIn').getBoundingClientRect().width;
+  tl.fromTo('#stextIn', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'steps(14)' }, 1.45)
+    .to('#caret', { x: tw + 4, duration: 1.3, ease: 'steps(14)' }, 1.45)
+    .to('#caret', { autoAlpha: 0, duration: .01, repeat: 7, yoyo: true, repeatDelay: .22 }, 2.8)
+    .from(['#r1', '#r2'], { y: 50, autoAlpha: 0, duration: .5, stagger: .14 }, 2.85)
+    .from('#r3', { y: 50, autoAlpha: 0, scale: .95, duration: .6, ease: 'back.out(1.8)' }, 3.25)
+    .to('#r3', { scale: 1.03, duration: .35, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 3.9)
+    .to('#s1', { autoAlpha: 0, y: -60, duration: .45, ease: 'power2.in' }, 4.55);
+
+  // ---------- 2 · problem  4.8 – 10
+  tl.set('#s2', { visibility: 'visible', autoAlpha: 1 }, 4.8)
+    .from('#p1', { y: 50, autoAlpha: 0, duration: .6 }, 4.9);
+  ['#b1', '#b2', '#b3'].forEach((b, i) =>
+    tl.from(b, { x: -80, scale: .8, autoAlpha: 0, transformOrigin: '0% 100%', duration: .5, ease: 'back.out(1.7)' }, 5.5 + i * .55));
+  tl.from('#stamp', { scale: 2.2, autoAlpha: 0, duration: .35, ease: 'power4.in' }, 7.35)
+    .to(['#b1', '#b2', '#b3'], { x: -8, duration: .06, repeat: 5, yoyo: true, ease: 'none' }, 7.7)
+    .from('#p2', { y: 50, autoAlpha: 0, duration: .7 }, 8.0)
+    .to('#s2', { autoAlpha: 0, y: -60, duration: .45, ease: 'power2.in' }, 9.65);
+
+  // ---------- 3 · reveal  10 – 16
+  tl.set('#s3', { visibility: 'visible' }, 10)
+    .from('#s3t .chip', { y: 30, autoAlpha: 0, duration: .5 }, 10.05)
+    .from('#s3t .h1', { y: 50, autoAlpha: 0, duration: .7 }, 10.25)
+    .set('#phone', { visibility: 'visible' }, 10.5)
+    .fromTo('#phone', { y: 1300, rotation: 8 }, { y: 0, rotation: 0, duration: 1.1, ease: 'power4.out' }, 10.5)
+    .set('#realcap', { visibility: 'visible' }, 11.6)
+    .from('#realcap', { y: 20, autoAlpha: 0, duration: .5 }, 11.6)
+    // the title gives way to the live address
+    .to('#s3t', { y: -40, autoAlpha: 0, duration: .4 }, 12.9)
+    .set('#url', { visibility: 'visible' }, 13.2)
+    .from('#url .pill', { y: 30, autoAlpha: 0, scale: .9, duration: .5, ease: 'back.out(2)' }, 13.2)
+    .to('#url .live', { opacity: .45, duration: .45, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 13.7);
+  // the screen itself: hero (bn) -> flip to English -> back
+  gsap.set(['#i-hero-en', '#i-services', '#i-pricing', '#i-calc', '#i-book'], { yPercent: 100 });
+  tl.set('#ch-lang', { visibility: 'visible' }, 12.7)
+    .from('#ch-lang', { x: 120, autoAlpha: 0, duration: .5, ease: 'back.out(1.6)' }, 12.7)
+    .set('#ch-mob', { visibility: 'visible' }, 13.0)
+    .from('#ch-mob', { x: -120, autoAlpha: 0, duration: .5, ease: 'back.out(1.6)' }, 13.0)
+    .fromTo('#i-hero-en', { yPercent: 0, autoAlpha: 0 }, { autoAlpha: 1, duration: .3, ease: 'none' }, 13.5)
+    .to('#i-hero-en', { autoAlpha: 0, duration: .3, ease: 'none' }, 14.6)
+    .to(['#ch-lang', '#ch-mob'], { autoAlpha: 0, scale: .9, duration: .35 }, 15.4);
+
+  // ---------- 4 · features  15.6 – 28.6
+  const feats = [['#f1', '#i-services'], ['#f2', '#i-pricing'], ['#f3', '#i-calc'], ['#f4', '#i-book']];
+  let prev = '#i-hero-bn';
+  tl.to('#url', { autoAlpha: 0, y: -20, duration: .3 }, 15.4);
+  feats.forEach(([f, img], i) => {
+    const t = 15.6 + i * 3.25;
+    tl.set(f, { visibility: 'visible' }, t)
+      .from(f + ' .num', { y: 20, autoAlpha: 0, duration: .4 }, t)
+      .from(f + ' .t', { y: 40, autoAlpha: 0, duration: .55 }, t + .08)
+      .from(f + ' .s', { y: 30, autoAlpha: 0, duration: .5 }, t + .22)
+      .to(img, { yPercent: 0, duration: .7, ease: 'power3.inOut' }, t)
+      .to(prev, { yPercent: -25, filter: 'brightness(.6)', duration: .7, ease: 'power3.inOut' }, t);
+    // gentle scroll inside the screen while the caption is up
+    tl.fromTo(img, { scale: 1 }, { scale: 1.06, transformOrigin: '50% 0%', duration: 2.4, ease: 'sine.inOut' }, t + .7);
+    if (i < feats.length - 1) tl.to(f, { autoAlpha: 0, y: -30, duration: .3, ease: 'power2.in' }, t + 2.95);
+    prev = img;
+  });
+  // booking notification pops in next to the phone
+  tl.set('#ch-book', { visibility: 'visible' }, 27.0)
+    .from('#ch-book', { y: -40, x: 60, autoAlpha: 0, scale: .85, duration: .55, ease: 'back.out(1.8)' }, 27.0)
+    .to('#ch-book', { y: -8, duration: .5, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 27.6);
+  // leave
+  tl.to(['#f4', '#ch-book'], { autoAlpha: 0, y: -30, duration: .35, ease: 'power2.in' }, 28.65)
+    .to('#phone', { y: 1500, rotation: -6, duration: .7, ease: 'power3.in' }, 28.6)
+    .set('#phone', { visibility: 'hidden' }, 29.35)
+    .to('#realcap', { autoAlpha: 0, duration: .3 }, 28.6);
+
+  // ---------- 5 · dashboard  29.2 – 34.8
+  tl.set('#s5', { visibility: 'visible' }, 29.2)
+    .from('#s5t .chip', { y: 30, autoAlpha: 0, duration: .45 }, 29.25)
+    .from('#s5t .t', { y: 40, autoAlpha: 0, duration: .55 }, 29.35)
+    .from('#s5t .s', { y: 30, autoAlpha: 0, duration: .5 }, 29.5)
+    .from('#win', { y: 140, autoAlpha: 0, scale: .94, duration: .8 }, 29.5)
+    .fromTo('#win .im img', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'power2.inOut' }, 29.9)
+    .from('#sample', { scale: 0, autoAlpha: 0, duration: .45, ease: 'back.out(2.2)' }, 30.6)
+    .from('#dphone', { x: 380, rotation: 10, duration: .8, ease: 'power3.out' }, 31.0)
+    .from(['#t1', '#t2', '#t3'], { x: -60, autoAlpha: 0, duration: .45, stagger: .35 }, 31.5)
+    .to('#s5', { autoAlpha: 0, y: -60, duration: .45, ease: 'power2.in' }, 34.55);
+
+  // ---------- 6 · benefits  35 – 40.2
+  tl.set('#s6', { visibility: 'visible' }, 35.0)
+    .from('#s6t', { y: 50, autoAlpha: 0, duration: .6 }, 35.05)
+    .from(['#k1', '#k2', '#k3', '#k4', '#k5'], { x: 160, autoAlpha: 0, duration: .55, stagger: .42 }, 35.45)
+    .from('#s6 .ci', { scale: .4, rotation: -20, duration: .55, stagger: .42, ease: 'back.out(2)' }, 35.6)
+    .to('#s6', { autoAlpha: 0, y: -60, duration: .45, ease: 'power2.in' }, 39.95);
+
+  // ---------- 7 · CTA  40.4 – 46
+  tl.to('#wm', { autoAlpha: 0, duration: .3 }, 40.1)
+    .set('#s7', { visibility: 'visible' }, 40.4)
+    .from('#c1', { y: 50, autoAlpha: 0, duration: .55 }, 40.45)
+    .from('#c2', { y: 60, autoAlpha: 0, scale: .92, duration: .7 }, 40.65)
+    .from('#demo', { y: 60, autoAlpha: 0, duration: .6 }, 41.1)
+    .from('#cta', { y: 80, autoAlpha: 0, scale: .9, duration: .7, ease: 'back.out(1.5)' }, 41.45)
+    .from('#c3', { autoAlpha: 0, y: 20, duration: .5 }, 42.0)
+    .from('#brand', { autoAlpha: 0, y: 30, duration: .6 }, 42.3)
+    .fromTo('#ring', { scale: 1, autoAlpha: .9 }, { scale: 1.12, autoAlpha: 0, duration: 1.1, ease: 'power2.out', repeat: 2, repeatDelay: .2, immediateRender: false }, 42.4)
+    .to('#cta', { scale: 1.03, duration: .55, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 42.4)
+    .to('#demo .arr', { x: 10, duration: .45, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 42.4)
+    .set({}, {}, 46);
+}
+
+window.__seek = t => { tl.seek(t, false); };
+document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))).then(() => {
+  build(); tl.seek(0); window.__ready = true;
+});
+</script>
+</body>
+</html>
