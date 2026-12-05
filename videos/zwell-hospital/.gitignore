@@ -1,2 +1,5 @@
 assets/drive/
 build/
+.hyperframes/
+out/.*hf-transaction*/
+out/work-*/

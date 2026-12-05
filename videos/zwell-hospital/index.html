@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="bn" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<title>Z Well Specialized Hospital — promo</title><style>
+@font-face { font-family:"Hind Siliguri"; src:url(fonts/hind-siliguri-bengali-700-normal.woff2) format("woff2"); font-weight:700; font-display:block; unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D,U+2011,U+25CC; }
+@font-face { font-family:"Hind Siliguri"; src:url(fonts/hind-siliguri-latin-700-normal.woff2) format("woff2"); font-weight:700; font-display:block; unicode-range:U+0000-00FF,U+2000-206F,U+2713,U+09F3; }
+@font-face { font-family:"Poppins"; src:url(fonts/poppins-latin-800-normal.woff2) format("woff2"); font-weight:800; font-display:block; unicode-range:U+0000-00FF,U+2000-206F; }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#000; font-family:"Hind Siliguri","Poppins",sans-serif; color:#fff; }
+.bg { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 45%; }
+#grad { position:absolute; inset:0; z-index:5; background:linear-gradient(180deg, rgba(5,10,25,.55) 0%, rgba(5,10,25,0) 26%, rgba(5,10,25,0) 58%, rgba(5,10,25,.82) 100%); }
+.ov { position:absolute; z-index:20; visibility:hidden; }
+.card { background:rgba(11,22,48,.86); border:2px solid rgba(255,255,255,.18); border-radius:34px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+#hook { left:60px; right:60px; top:250px; text-align:center; font-weight:700; }
+#hook small { display:block; font-size:62px; color:#fff; text-shadow:0 4px 18px rgba(0,0,0,.7); }
+#hook span { display:block; font-size:132px; line-height:1.08; color:#fff; -webkit-text-stroke:10px #0B1630; paint-order:stroke fill; text-shadow:0 8px 30px rgba(0,0,0,.6); }
+.pill { left:50%; margin-left:-330px; width:660px; top:640px; text-align:center; font-weight:700; font-size:54px; padding:14px 0 8px; border-radius:60px; }
+.gold { background:#FFC53D; color:#0B1630; box-shadow:0 14px 40px rgba(255,197,61,.35); }
+#name { left:50%; margin-left:-330px; top:250px; width:660px; }
+.logo { background:#fff; border-radius:30px; padding:20px 30px; box-shadow:0 20px 50px rgba(0,0,0,.45); text-align:center; }
+.logo img { width:600px; display:block; margin:0 auto; }
+#route { left:60px; top:200px; width:960px; height:520px; padding:30px 50px; }
+#route svg { position:absolute; left:50px; top:120px; }
+.rt-h { font-weight:700; font-size:40px; color:#22C55E; }
+.rt-a { position:absolute; left:46px; top:400px; font-weight:700; font-size:40px; }
+.rt-b { position:absolute; right:40px; top:300px; width:430px; text-align:right; font-weight:700; font-size:50px; line-height:1.2; }
+.rt-b em { font-style:normal; font-size:36px; color:#FFC53D; }
+.stats { left:60px; right:60px; top:200px; display:flex; flex-direction:column; gap:26px; }
+.stat { visibility:hidden; display:flex; align-items:center; gap:30px; background:rgba(11,22,48,.86); border-left:12px solid #E5333B; border-radius:28px; padding:22px 36px 14px; box-shadow:0 18px 44px rgba(0,0,0,.4); }
+.stat b { font-family:"Hind Siliguri",sans-serif; font-weight:700; font-size:104px; line-height:1; color:#fff; min-width:270px; }
+.stat i { font-style:normal; font-weight:700; font-size:50px; line-height:1.15; color:#E8EEF8; }
+#chips { left:60px; right:60px; top:210px; display:flex; flex-wrap:wrap; gap:22px; justify-content:center; }
+.chipx { visibility:hidden; background:#fff; color:#0B1630; font-weight:700; font-size:52px; padding:16px 40px 8px; border-radius:60px; box-shadow:0 14px 34px rgba(0,0,0,.35); }
+.chipx.big { background:#E5333B; color:#fff; font-size:66px; width:100%; text-align:center; }
+.chipx.big b { font-size:90px; }
+#stack { left:60px; top:190px; width:960px; height:640px; padding:40px; }
+.tower { position:absolute; left:80px; top:40px; width:300px; }
+.up { display:flex; flex-direction:column; gap:7px; }
+.fl { display:block; height:24px; border-radius:5px; background:linear-gradient(90deg,#22C55E,#5EE89A); transform-origin:0 50%; }
+.ground { height:8px; margin:10px -30px; background:#fff; border-radius:4px; }
+.dn { display:flex; flex-direction:column; gap:7px; }
+.bs { display:block; height:24px; border-radius:5px; background:repeating-linear-gradient(90deg,#8A94A8 0 22px,#6B7489 22px 30px); transform-origin:0 50%; }
+.stk-t { position:absolute; left:450px; top:170px; font-weight:700; font-size:80px; line-height:1.1; }
+.stk-t b { font-size:170px; color:#22C55E; }
+.stk-t span { font-size:64px; color:#C9D2E3; }
+#fac { left:60px; right:60px; top:220px; display:flex; flex-direction:column; gap:24px; }
+.fc { visibility:hidden; display:flex; align-items:center; gap:28px; background:rgba(11,22,48,.86); border-radius:28px; padding:20px 34px 12px; font-weight:700; font-size:58px; box-shadow:0 18px 44px rgba(0,0,0,.4); }
+.fc u { text-decoration:none; flex:none; width:92px; height:92px; border-radius:50%; background:#E5333B; color:#fff; font-family:"Poppins",sans-serif; font-weight:800; font-size:56px; line-height:92px; text-align:center; padding-top:4px; }
+#trk { left:90px; top:180px; width:900px; padding:34px 40px 28px; text-align:center; }
+#trk small { display:block; font-weight:700; font-size:42px; color:#C9D2E3; }
+#trk b { display:block; font-weight:700; font-size:84px; line-height:1.15; color:#FFC53D; }
+#pv { position:relative; display:block; width:820px; height:461px; object-fit:cover; border-radius:22px; margin:18px auto 14px; }
+#trk em { font-style:normal; font-weight:700; font-size:44px; }
+#share { left:60px; top:230px; width:960px; padding:44px 54px 36px; }
+.sh-h { font-weight:700; font-size:58px; color:#FFC53D; margin-bottom:18px; }
+.tick { visibility:hidden; display:flex; align-items:flex-start; gap:26px; font-weight:700; font-size:66px; line-height:1.2; margin:16px 0; }
+.tick i { font-style:normal; flex:none; width:84px; height:84px; border-radius:50%; background:#22C55E; color:#fff; text-align:center; line-height:92px; font-size:54px; }
+.tick b { color:#22C55E; }
+#price { left:90px; top:260px; width:900px; padding:40px 40px 34px; text-align:center; border:3px solid #FFC53D; }
+#price small { display:block; font-weight:700; font-size:58px; color:#E8EEF8; }
+#price b { display:block; font-weight:700; font-size:150px; line-height:1.1; color:#FFC53D; white-space:nowrap; }
+#price em { display:block; font-style:normal; font-weight:700; font-size:50px; margin-top:8px; }
+#price strong { color:#22C55E; }
+#dim { position:absolute; inset:0; z-index:15; background:rgba(5,10,25,.62); opacity:0; }
+#endc { left:0; right:0; top:260px; text-align:center; }
+#endc .logo { visibility:hidden; display:inline-block; }
+#endc .logo.big img { width:720px; }
+.ltd { visibility:hidden; margin-top:50px; font-weight:700; font-size:72px; color:#FFC53D; }
+#call { visibility:hidden; position:relative; width:900px; margin:40px auto 0; padding:26px 0 18px; border-radius:40px; background:linear-gradient(90deg,#15803D,#166534); box-shadow:0 20px 50px rgba(34,197,94,.4); }
+#ring { position:absolute; inset:-4px; border:6px solid #22C55E; border-radius:44px; opacity:0; }
+#call small { display:block; font-weight:700; font-size:54px; color:#fff; }
+#call b { display:block; font-family:"Poppins",sans-serif; font-weight:800; font-size:88px; line-height:1.15; color:#fff; white-space:nowrap; }
+.addr { visibility:hidden; margin-top:34px; font-weight:700; font-size:44px; color:#E8EEF8; }
+.cap { position:absolute; left:50px; width:980px; bottom:250px; z-index:40; text-align:center; visibility:hidden; font-weight:700; font-size:70px; line-height:1.3;
+  color:#fff; -webkit-text-stroke:11px #000; paint-order:stroke fill; text-shadow:0 6px 18px rgba(0,0,0,.55); text-wrap:balance; }
+.cap em { font-style:normal; color:#FFC53D; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="65.000" data-width="1080" data-height="1920">
+<img id="bg0" class="clip bg" src="build/img/r16.jpg" alt="" data-start="0.000" data-duration="6.160" data-track-index="1">
+<img id="bg1" class="clip bg" src="build/img/r12.jpg" alt="" data-start="5.660" data-duration="5.790" data-track-index="1">
+<img id="bg2" class="clip bg" src="build/img/r20.jpg" alt="" data-start="10.950" data-duration="4.380" data-track-index="1">
+<img id="bg3" class="clip bg" src="build/img/r14.jpg" alt="" data-start="14.830" data-duration="7.400" data-track-index="1">
+<img id="bg4" class="clip bg" src="build/img/r15.jpg" alt="" data-start="21.730" data-duration="6.660" data-track-index="1">
+<img id="bg5" class="clip bg" src="build/img/r17.jpg" alt="" data-start="27.890" data-duration="6.660" data-track-index="1">
+<img id="bg6" class="clip bg" src="build/img/r19.jpg" alt="" data-start="34.050" data-duration="2.850" data-track-index="1">
+<img id="bg7" class="clip bg" src="build/img/r25.jpg" alt="" data-start="36.400" data-duration="6.210" data-track-index="1">
+<img id="bg8" class="clip bg" src="build/img/r13.jpg" alt="" data-start="42.110" data-duration="6.270" data-track-index="1">
+<img id="bg9" class="clip bg" src="build/img/r24.jpg" alt="" data-start="47.880" data-duration="5.870" data-track-index="1">
+<img id="bg10" class="clip bg" src="build/img/r27.jpg" alt="" data-start="53.250" data-duration="5.550" data-track-index="1">
+<img id="bg11" class="clip bg" src="build/img/r11.jpg" alt="" data-start="58.300" data-duration="6.700" data-track-index="1">
+<div id="grad"></div>
+<div id="hook" class="ov"><small>উত্তর ঢাকার নতুন</small><span>বিশেষায়িত<br>হাসপাতাল</span></div>
+<div id="own" class="ov pill gold">আপনিও হতে পারেন মালিক</div>
+<div id="name" class="ov"><div class="logo"><img src="build/img/logo.png" alt=""></div></div>
+<div id="route" class="ov card"><div class="rt-h">লোকেশন</div><svg viewBox="0 0 860 300" width="860" height="300"><path id="rpath" d="M90 230 C 300 230, 420 70, 760 80" fill="none" stroke="#22C55E" stroke-width="10" stroke-linecap="round" stroke-dasharray="820" stroke-dashoffset="820"/><circle cx="90" cy="230" r="26" fill="#fff"/><text x="90" y="241" text-anchor="middle" font-size="30" font-weight="800" fill="#0B1630" font-family="Poppins">M</text><g id="rpin"><path d="M760 30 c-28 0 -48 21 -48 47 c0 34 48 78 48 78 s48 -44 48 -78 c0 -26 -20 -47 -48 -47z" fill="#E5333B"/><circle cx="760" cy="77" r="17" fill="#fff"/></g></svg><div class="rt-a">মিরপুর-১১ মেট্রো</div><div class="rt-b">কালশী মেইন রোড<br><em>১৫০ ফুট চওড়া · মিরপুর-১২</em></div></div>
+<div id="st3" class="ov stats"><div class="stat" id="s3_0"><b><span id="c3_0">০</span>টি</b><i>অপারেশন থিয়েটার</i></div><div class="stat" id="s3_1"><b><span id="c3_1">০</span>টি</b><i>ক্যাথ ল্যাব</i></div><div class="stat" id="s3_2"><b><span id="c3_2">০</span> শয্যা</b><i>ICU · HDU · CCU</i></div></div>
+<div id="st4" class="ov stats"><div class="stat" id="s4_0"><b><span id="c4_0">০</span>টি</b><i>MRI</i></div><div class="stat" id="s4_1"><b><span id="c4_1">০</span>টি</b><i>CT স্ক্যান</i></div><div class="stat" id="s4_2"><b><span id="c4_2"></span>ফুল-ফ্লোর</b><i>আধুনিক ল্যাবরেটরি</i></div></div>
+<div id="chips" class="ov"><div class="chipx big" id="k0"><b>১০</b> শয্যার NICU</div><div class="chipx" id="k1">ডায়ালাইসিস</div><div class="chipx" id="k2">ফিজিওথেরাপি</div><div class="chipx" id="k3">ডেন্টাল ইউনিট</div></div>
+<div id="stack" class="ov card"><div class="tower"><div class="up"><i class="fl" id="fl0"></i><i class="fl" id="fl1"></i><i class="fl" id="fl2"></i><i class="fl" id="fl3"></i><i class="fl" id="fl4"></i><i class="fl" id="fl5"></i><i class="fl" id="fl6"></i><i class="fl" id="fl7"></i><i class="fl" id="fl8"></i><i class="fl" id="fl9"></i><i class="fl" id="fl10"></i><i class="fl" id="fl11"></i><i class="fl" id="fl12"></i><i class="fl" id="fl13"></i></div><div class="ground"></div><div class="dn"><i class="bs" id="bs0"></i><i class="bs" id="bs1"></i><i class="bs" id="bs2"></i></div></div><div class="stk-t"><b>১৪</b> তলা<br><span>+ ৩ বেসমেন্ট</span></div></div>
+<div id="fac" class="ov"><div class="fc" id="f0"><u>H</u>ছাদে হেলিপ্যাড</div><div class="fc" id="f1"><u>+</u>আলাদা জরুরি প্রবেশপথ</div><div class="fc" id="f2"><u>P</u>১২০ গাড়ির পার্কিং</div></div>
+<div id="trk" class="ov card"><small>প্রকল্প বাস্তবায়নে</small><b>জেড ওয়েল হোমস</b><video id="pv" class="clip" src="build/projects.mp4" muted playsinline data-start="42.560" data-duration="5.770" data-media-start="0" data-track-index="3"></video><em>মিরপুরে একাধিক প্রকল্প আজ বাস্তব</em></div>
+<div id="share" class="ov card"><div class="sh-h">প্রতিটি শেয়ারে</div><div class="tick" id="t0"><i>✓</i>জমির মালিকানা</div><div class="tick" id="t1"><i>✓</i>প্রায় <b>১১৬০</b> বর্গফুট<br>কমার্শিয়াল স্পেস</div></div>
+<div id="price" class="ov card"><small>বুকিং মাত্র</small><b>৳<span id="pr">০</span></b><em>নির্মাণ খরচ <strong>৪৮</strong> মাসিক কিস্তিতে</em></div>
+<div id="dim"></div><div id="endc" class="ov"><div class="logo big"><img src="build/img/logo.png" alt=""></div><div class="ltd">শেয়ার সীমিত</div><div id="call"><div id="ring"></div><small>এখনই কল করুন</small><b>+880 1713-201960</b></div><div class="addr">কালশী মেইন রোড, মিরপুর-১২, ঢাকা</div></div>
+<div class="cap" id="cp0">উত্তর ঢাকায় আসছে</div>
+<div class="cap" id="cp1">নতুন <em>বিশেষায়িত হাসপাতাল</em></div>
+<div class="cap" id="cp2">আর আপনিও হতে পারেন এর একজন <em>মালিক</em></div>
+<div class="cap" id="cp3">জেড ওয়েল স্পেশালাইজড হাসপাতাল</div>
+<div class="cap" id="cp4">মিরপুর-১২ এর <em>১৫০ ফুট</em> চওড়া কালশী মেইন রোডে,</div>
+<div class="cap" id="cp5"><em>মিরপুর-১১ মেট্রো</em> স্টেশন থেকে</div>
+<div class="cap" id="cp6">মাত্র কয়েক মিনিটের পথ</div>
+<div class="cap" id="cp7">এখানে থাকছে</div>
+<div class="cap" id="cp8"><em>৮টি</em> অপারেশন থিয়েটার, <em>২টি</em> ক্যাথ ল্যাব,</div>
+<div class="cap" id="cp9">আর <em>৩০ শয্যার</em> ICU, HDU ও CCU</div>
+<div class="cap" id="cp10">রোগ নির্ণয়ের জন্য</div>
+<div class="cap" id="cp11"><em>৩টি</em> MRI, <em>৩টি</em> CT স্ক্যান,</div>
+<div class="cap" id="cp12">আর পুরো একটি ফ্লোর জুড়ে আধুনিক <em>ল্যাবরেটরি</em></div>
+<div class="cap" id="cp13">নবজাতকদের জন্য</div>
+<div class="cap" id="cp14"><em>১০ শয্যার</em> NICU,</div>
+<div class="cap" id="cp15">সাথে ডায়ালাইসিস,</div>
+<div class="cap" id="cp16">ফিজিওথেরাপি আর ডেন্টাল ইউনিট</div>
+<div class="cap" id="cp17"><em>৩টি বেসমেন্টসহ ১৪ তলা</em> ভবন</div>
+<div class="cap" id="cp18">ছাদে <em>হেলিপ্যাড</em>,</div>
+<div class="cap" id="cp19">জরুরি বিভাগের জন্য</div>
+<div class="cap" id="cp20">আলাদা প্রবেশপথ,</div>
+<div class="cap" id="cp21">আর <em>১২০টি</em> গাড়ির পার্কিং</div>
+<div class="cap" id="cp22">প্রকল্পটি বাস্তবায়ন করছে <em>জেড ওয়েল হোমস</em> —</div>
+<div class="cap" id="cp23">মিরপুরে যাদের একাধিক প্রকল্প</div>
+<div class="cap" id="cp24">আজ <em>বাস্তব</em></div>
+<div class="cap" id="cp25">প্রতিটি শেয়ারে থাকছে</div>
+<div class="cap" id="cp26"><em>জমির মালিকানা</em>,</div>
+<div class="cap" id="cp27">আর প্রায় <em>১১৬০ বর্গফুট</em></div>
+<div class="cap" id="cp28">কমার্শিয়াল স্পেস</div>
+<div class="cap" id="cp29">বুকিং মাত্র <em>৫ লক্ষ টাকায়</em>,</div>
+<div class="cap" id="cp30">আর নির্মাণ খরচ <em>৪ বছরের</em> মাসিক কিস্তিতে</div>
+</div>
+<script src="media/gsap.min.js"></script>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const BND = "০১২৩৪৫৬৭৮৯";
+const bn = n => String(n).replace(/[0-9]/g, d => BND[d]);
+const lakh = v => { const n = Math.round(v / 1000) * 1000; const s = String(n); if (s.length <= 3) return bn(s);
+  const last3 = s.slice(-3); let rest = s.slice(0, -3); const parts = []; while (rest.length > 2) { parts.unshift(rest.slice(-2)); rest = rest.slice(0, -2); }
+  if (rest) parts.unshift(rest); return bn(parts.join(",") + "," + last3); };
+const PR = { v: 0 };
+function count(sel, to, at, dur) { const o = { v: 0 }; const el = document.querySelector(sel);
+  tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: "power2.out", immediateRender: false, onUpdate: () => { el.textContent = bn(Math.round(o.v)); } }, at); }
+tl.fromTo("#bg0", {scale:1.02}, {scale:1.12, duration:6.160, ease:"none", immediateRender:false}, 0.000);
+tl.fromTo("#bg1", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 5.660);
+tl.fromTo("#bg1", {scale:1.12}, {scale:1.03, duration:5.790, ease:"none", immediateRender:false}, 5.660);
+tl.fromTo("#bg2", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 10.950);
+tl.fromTo("#bg2", {scale:1.02}, {scale:1.12, duration:4.380, ease:"none", immediateRender:false}, 10.950);
+tl.fromTo("#bg3", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 14.830);
+tl.fromTo("#bg3", {scale:1.12}, {scale:1.03, duration:7.400, ease:"none", immediateRender:false}, 14.830);
+tl.fromTo("#bg4", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 21.730);
+tl.fromTo("#bg4", {scale:1.02}, {scale:1.12, duration:6.660, ease:"none", immediateRender:false}, 21.730);
+tl.fromTo("#bg5", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 27.890);
+tl.fromTo("#bg5", {scale:1.12}, {scale:1.03, duration:6.660, ease:"none", immediateRender:false}, 27.890);
+tl.fromTo("#bg6", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 34.050);
+tl.fromTo("#bg6", {scale:1.02}, {scale:1.12, duration:2.850, ease:"none", immediateRender:false}, 34.050);
+tl.fromTo("#bg7", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 36.400);
+tl.fromTo("#bg7", {scale:1.12}, {scale:1.03, duration:6.210, ease:"none", immediateRender:false}, 36.400);
+tl.fromTo("#bg8", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 42.110);
+tl.fromTo("#bg8", {scale:1.02}, {scale:1.12, duration:6.270, ease:"none", immediateRender:false}, 42.110);
+tl.fromTo("#bg9", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 47.880);
+tl.fromTo("#bg9", {scale:1.12}, {scale:1.03, duration:5.870, ease:"none", immediateRender:false}, 47.880);
+tl.fromTo("#bg10", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 53.250);
+tl.fromTo("#bg10", {scale:1.02}, {scale:1.12, duration:5.550, ease:"none", immediateRender:false}, 53.250);
+tl.fromTo("#bg11", {opacity:0}, {opacity:1, duration:0.45, ease:"power1.inOut", immediateRender:false}, 58.300);
+tl.fromTo("#bg11", {scale:1.12}, {scale:1.03, duration:6.700, ease:"none", immediateRender:false}, 58.300);
+tl.fromTo("#hook", {autoAlpha:0, y:60, scale:0.9}, {autoAlpha:1, y:0, scale:1, duration:0.7, ease:"back.out(1.6)"}, 0.150);
+tl.fromTo("#own", {autoAlpha:0, y:30, scale:0.85}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(2)"}, 3.680);
+tl.to("#hook, #own", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 5.760);
+tl.fromTo("#name", {autoAlpha:0, y:40, scale:0.85}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.8)"}, 6.160);
+tl.to("#name", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 8.300);
+tl.fromTo("#route", {autoAlpha:0, y:40}, {autoAlpha:1, y:0, duration:0.5, ease:"power3.out"}, 8.450);
+tl.fromTo("#rpath", {strokeDashoffset:820}, {strokeDashoffset:0, duration:1.6, ease:"power2.inOut", immediateRender:false}, 8.800);
+tl.fromTo("#rpin", {autoAlpha:0, y:-60}, {autoAlpha:1, y:0, duration:0.5, ease:"bounce.out"}, 10.200);
+tl.to("#route", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 14.930);
+tl.set("#st3", {autoAlpha:1}, 15.280);
+tl.fromTo("#s3_0", {autoAlpha:0, y:50, scale:0.9}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.6)"}, 15.880);
+count("#c3_0", 8, 15.930, 0.9);
+tl.fromTo("#s3_1", {autoAlpha:0, y:50, scale:0.9}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.6)"}, 18.180);
+count("#c3_1", 2, 18.230, 0.9);
+tl.fromTo("#s3_2", {autoAlpha:0, y:50, scale:0.9}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.6)"}, 19.580);
+count("#c3_2", 30, 19.630, 0.9);
+tl.to("#st3", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 21.830);
+tl.set("#st4", {autoAlpha:1}, 22.180);
+tl.fromTo("#s4_0", {autoAlpha:0, y:50, scale:0.9}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.6)"}, 23.580);
+count("#c4_0", 3, 23.630, 0.9);
+tl.fromTo("#s4_1", {autoAlpha:0, y:50, scale:0.9}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.6)"}, 24.880);
+count("#c4_1", 3, 24.930, 0.9);
+tl.fromTo("#s4_2", {autoAlpha:0, y:50, scale:0.9}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.6)"}, 26.180);
+tl.to("#st4", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 27.990);
+tl.set("#chips", {autoAlpha:1}, 28.340);
+tl.fromTo("#k0", {autoAlpha:0, y:0, scale:0.6}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(2.2)"}, 28.840);
+tl.fromTo("#k1", {autoAlpha:0, y:0, scale:0.6}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(2.2)"}, 31.340);
+tl.fromTo("#k2", {autoAlpha:0, y:0, scale:0.6}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(2.2)"}, 32.340);
+tl.fromTo("#k3", {autoAlpha:0, y:0, scale:0.6}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(2.2)"}, 33.340);
+tl.to("#chips", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 34.150);
+tl.fromTo("#stack", {autoAlpha:0, y:40}, {autoAlpha:1, y:0, duration:0.5, ease:"power3.out"}, 34.550);
+tl.fromTo(".fl", {scaleX:0, autoAlpha:0}, {scaleX:1, autoAlpha:1, duration:0.18, stagger:-0.07, ease:"power2.out"}, 34.800);
+tl.fromTo(".bs", {scaleX:0, autoAlpha:0}, {scaleX:1, autoAlpha:1, duration:0.2, stagger:0.12, ease:"power2.out"}, 35.800);
+tl.to("#stack", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 36.650);
+tl.set("#fac", {autoAlpha:1}, 36.850);
+tl.fromTo("#f0", {autoAlpha:0, y:0, scale:0.7}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.8)"}, 37.000);
+tl.fromTo("#f1", {autoAlpha:0, y:0, scale:0.7}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.8)"}, 38.150);
+tl.fromTo("#f2", {autoAlpha:0, y:0, scale:0.7}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.8)"}, 40.250);
+tl.to("#fac", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 42.210);
+tl.fromTo("#trk", {autoAlpha:0, y:40}, {autoAlpha:1, y:0, duration:0.5, ease:"power3.out"}, 42.610);
+tl.to("#trk", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 47.980);
+tl.fromTo("#share", {autoAlpha:0, y:40}, {autoAlpha:1, y:0, duration:0.5, ease:"power3.out"}, 48.380);
+tl.fromTo("#t0", {autoAlpha:0, y:0, scale:0.8}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(2)"}, 49.730);
+tl.fromTo("#t1", {autoAlpha:0, y:0, scale:0.8}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(2)"}, 50.930);
+tl.to("#share", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 53.350);
+tl.fromTo("#price", {autoAlpha:0, y:40, scale:0.9}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.5)"}, 53.750);
+tl.fromTo(PR, {v:0}, {v:500000, duration:1.1, ease:"power2.out", immediateRender:false, onUpdate:()=>{document.getElementById("pr").textContent=lakh(PR.v)}}, 54.000);
+tl.to("#price", {autoAlpha:0, y:-30, duration:0.35, ease:"power2.in"}, 58.400);
+tl.fromTo("#dim", {opacity:0}, {opacity:1, duration:0.5, immediateRender:false}, 58.750);
+tl.fromTo("#endc .logo", {autoAlpha:0, y:40, scale:0.85}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.6)"}, 58.850);
+tl.fromTo("#endc .ltd", {autoAlpha:0, y:20}, {autoAlpha:1, y:0, duration:0.5, ease:"power3.out"}, 59.150);
+tl.fromTo("#call", {autoAlpha:0, y:60, scale:0.85}, {autoAlpha:1, y:0, scale:1, duration:0.5, ease:"back.out(1.6)"}, 59.950);
+tl.fromTo("#endc .addr", {autoAlpha:0, y:20}, {autoAlpha:1, y:0, duration:0.5, ease:"power3.out"}, 60.350);
+tl.set("#endc", {autoAlpha:1}, 58.750);
+tl.fromTo("#ring", {scale:1, opacity:.9}, {scale:1.15, opacity:0, duration:1.0, ease:"power2.out", repeat:2, repeatDelay:.25, immediateRender:false}, 60.650);
+tl.fromTo("#call", {scale:1}, {scale:1.04, duration:0.5, ease:"sine.inOut", yoyo:true, repeat:5, immediateRender:false}, 60.650);
+tl.fromTo("#cp0", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 0.000);
+tl.to("#cp0", {autoAlpha:0, duration:0.1}, 1.201);
+tl.fromTo("#cp1", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 1.261);
+tl.to("#cp1", {autoAlpha:0, duration:0.1}, 3.140);
+tl.fromTo("#cp2", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 3.580);
+tl.to("#cp2", {autoAlpha:0, duration:0.1}, 5.620);
+tl.fromTo("#cp3", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 6.110);
+tl.to("#cp3", {autoAlpha:0, duration:0.1}, 7.940);
+tl.fromTo("#cp4", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 8.400);
+tl.to("#cp4", {autoAlpha:0, duration:0.1}, 11.486);
+tl.fromTo("#cp5", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 11.546);
+tl.to("#cp5", {autoAlpha:0, duration:0.1}, 13.473);
+tl.fromTo("#cp6", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 13.533);
+tl.to("#cp6", {autoAlpha:0, duration:0.1}, 14.880);
+tl.fromTo("#cp7", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 15.280);
+tl.to("#cp7", {autoAlpha:0, duration:0.1}, 16.156);
+tl.fromTo("#cp8", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 16.216);
+tl.to("#cp8", {autoAlpha:0, duration:0.1}, 18.869);
+tl.fromTo("#cp9", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 18.929);
+tl.to("#cp9", {autoAlpha:0, duration:0.1}, 21.770);
+tl.fromTo("#cp10", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 22.180);
+tl.to("#cp10", {autoAlpha:0, duration:0.1}, 23.225);
+tl.fromTo("#cp11", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 23.285);
+tl.to("#cp11", {autoAlpha:0, duration:0.1}, 25.350);
+tl.fromTo("#cp12", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 25.410);
+tl.to("#cp12", {autoAlpha:0, duration:0.1}, 27.900);
+tl.fromTo("#cp13", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 28.340);
+tl.to("#cp13", {autoAlpha:0, duration:0.1}, 29.349);
+tl.fromTo("#cp14", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 29.409);
+tl.to("#cp14", {autoAlpha:0, duration:0.1}, 30.685);
+tl.fromTo("#cp15", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 30.745);
+tl.to("#cp15", {autoAlpha:0, duration:0.1}, 31.932);
+tl.fromTo("#cp16", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 31.992);
+tl.to("#cp16", {autoAlpha:0, duration:0.1}, 34.070);
+tl.fromTo("#cp17", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 34.500);
+tl.to("#cp17", {autoAlpha:0, duration:0.1}, 36.450);
+tl.fromTo("#cp18", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 36.850);
+tl.to("#cp18", {autoAlpha:0, duration:0.1}, 37.848);
+tl.fromTo("#cp19", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 37.908);
+tl.to("#cp19", {autoAlpha:0, duration:0.1}, 39.082);
+tl.fromTo("#cp20", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 39.142);
+tl.to("#cp20", {autoAlpha:0, duration:0.1}, 40.140);
+tl.fromTo("#cp21", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 40.200);
+tl.to("#cp21", {autoAlpha:0, duration:0.1}, 42.080);
+tl.fromTo("#cp22", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 42.560);
+tl.to("#cp22", {autoAlpha:0, duration:0.1}, 45.220);
+tl.fromTo("#cp23", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 45.280);
+tl.to("#cp23", {autoAlpha:0, duration:0.1}, 47.215);
+tl.fromTo("#cp24", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 47.275);
+tl.to("#cp24", {autoAlpha:0, duration:0.1}, 47.850);
+tl.fromTo("#cp25", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 48.330);
+tl.to("#cp25", {autoAlpha:0, duration:0.1}, 49.622);
+tl.fromTo("#cp26", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 49.682);
+tl.to("#cp26", {autoAlpha:0, duration:0.1}, 50.576);
+tl.fromTo("#cp27", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 50.636);
+tl.to("#cp27", {autoAlpha:0, duration:0.1}, 52.246);
+tl.fromTo("#cp28", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 52.306);
+tl.to("#cp28", {autoAlpha:0, duration:0.1}, 53.280);
+tl.fromTo("#cp29", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 53.700);
+tl.to("#cp29", {autoAlpha:0, duration:0.1}, 55.430);
+tl.fromTo("#cp30", {autoAlpha:0, y:18, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:0.16, ease:"power2.out"}, 55.490);
+tl.to("#cp30", {autoAlpha:0, duration:0.1}, 58.350);
+tl.set({}, {}, 65.000);
+window.__timelines["main"] = tl;
+</script>
+</body></html>
