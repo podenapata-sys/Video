@@ -2,7 +2,7 @@
 
 ## Building and location (brochure)
 - Kalshi Main Road (150 ft wide), Mirpur-12, Dhaka. Minutes from the Mirpur-11 Metro Station; near ECB Circle and the Kalshi flyover.
-- "15 Storied + 3 Basement". **Conflict:** the share sheet says "৩ টি বেসমেন্ট + ১৪ তলা". Ask the client which is correct.
+- "15 Storied + 3 Basement". **Conflict:** the share sheet says "৩ টি বেসমেন্ট + ১৪ তলা". **Resolved: use 14 floors + 3 basements** (user, 2026-12-05).
 - Land: ৬৯.৬৩ শতক (৪২.২০ কাঠা / ২ বিঘা). 150 ft Kalshi main road on the north side.
 - 120-car parking. Separate entry and exit. 18 ft double-height emergency drop-off bay.
 
