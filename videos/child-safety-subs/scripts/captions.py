@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Corrected subtitle words on Whisper's word times -> build/words.json.
 The skit is shouted in Noakhali dialect over music, so only lines heard clearly are subtitled, written in plain Bangla.
-Unclear stretches (0-19 s, 31-45 s, 48-60 s) stay empty until the client supplies the dialogue.
+Stretches that can't be made out get bracketed scene captions (SCENES) instead.
 Each entry: (seg, [(start, end, word), ...]); times come from build/transcript.json and build/gaps.json."""
 import json
 from pathlib import Path
@@ -35,7 +35,23 @@ LINES = [
     (12, [(70.32, 1, "এরকম"), (71.18, 1, "উঠিয়ে"), (71.46, 1, "নিয়ে"), (71.64, 1, "যায়।")]),
     (13, [(72.00, 1, "আপনারা"), (72.46, 1, "সবাই"), (72.70, 1, "সচেতন"), (73.20, 1, "থাকবেন।")]),
 ]
-out = []
+# lines from the second pass (scripts/gaps2.py, 3 s windows) whose word times are approximate: (seg, [(start, end, word), ...])
+MANUAL = [
+    (20, [(10.75, 11.05, "কই"), (11.05, 11.45, "পাইছস?"), (11.75, 12.05, "কই"), (12.05, 12.40, "পাইছস?")]),
+    (21, [(12.75, 13.60, "আম্মা!"), (13.70, 14.60, "আম্মা!"), (14.70, 15.80, "আম্মা!")]),
+    (22, [(48.10, 48.45, "বাচ্চা"), (48.45, 48.90, "কোত্থেকে"), (48.90, 49.40, "আনছস?")]),
+]
+# bracketed scene captions where the dialogue can't be made out: [start, end, text], timed to what the frames show
+SCENES = [
+    [3.0, 8.8, "(খাবারের লোভ দেখিয়ে বাচ্চাকে কাছে ডাকছে…)"],
+    [16.6, 19.2, "(বোরকা খুলতেই বেরিয়ে এল পুরুষ!)"],
+    [31.6, 38.5, "(লোকজন ছুটে এসে ধরে ফেলল)"],
+    [38.8, 44.9, "(চারপাশে ভিড় জমে গেল)"],
+    [49.9, 54.7, "(ছেলেধরা ধরা পড়ল!)"],
+    [55.0, 60.1, "(ধরা পড়ে কাঁদছে ছেলেধরা)"],
+]
+(ROOT / "build/scenes.json").write_text(json.dumps(SCENES, ensure_ascii=False), encoding="utf-8")
+out = [{"w": w, "start": a, "end": b, "seg": seg} for seg, toks in MANUAL for a, b, w in toks]
 for seg, toks in LINES:
     for t, n, txt in toks:
         first = at(t)
@@ -43,5 +59,6 @@ for seg, toks in LINES:
         last = words[i + n - 1]
         assert abs(first["start"] - t) < 0.05, (t, first)
         out.append({"w": txt, "start": first["start"], "end": min(last["end"], first["start"] + 1.2), "seg": seg})
+out.sort(key=lambda x: x["start"])
 (ROOT / "build/words.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(out), "words")
