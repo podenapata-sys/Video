@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 src = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "out/nirob-joddha-9x16.mp4")
 tl = json.loads((ROOT / "build/timeline.json").read_text(encoding="utf-8"))
 shots = [(s["id"], (s["cut"] + s["end"]) / 2 if s["id"] != "s13" else s["cut"] + 1.5) for s in tl["scenes"]]
-shots.append(("end", tl["total"] - 1.0))
+shots.insert(0, ("hook", 1.2)); shots.append(("end", tl["total"] - 1.0))
 tmp = ROOT / "build/contact"; tmp.mkdir(parents=True, exist_ok=True)
-tw, th, cols = 270, 480, 7
+tw, th, cols = 270, 480, 8
 rows = -(-len(shots) // cols)
 sheet = Image.new("RGB", (cols * tw + (cols + 1) * 12, rows * (th + 40) + 12), "#141824")
 font = ImageFont.truetype(str(ROOT / "fonts/IBMPlexMono-Medium.ttf"), 20)

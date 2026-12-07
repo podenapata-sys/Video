@@ -19,3 +19,10 @@ for s in TL["scenes"]:
            "-frames:v", str(n), "-an", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-g", "15", str(out / f"{s['id']}.mp4")]
     subprocess.run(cmd, check=True)
     print(s["id"], f"{n} frames, src {max(0, src0):.2f}s, speed {r}, pre-freeze {pre:.2f}s, hold {s['hold']:.2f}s")
+# cold-open hook: s11 from just before Rafi's pat, hook length + TAIL (cut to s01 under the flash)
+H = TL["hook"]
+n = round((H["len"] + TAIL) * 30)
+vf = "fps=30,scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,tpad=stop_mode=clone:stop_duration=5,format=yuv420p"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{H['src_start']:.3f}", "-i", str(ROOT / f"scenes/{H['src']}.mp4"), "-vf", vf,
+                "-frames:v", str(n), "-an", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-g", "15", str(out / "hook.mp4")], check=True)
+print("hook", f"{n} frames from {H['src']} @ {H['src_start']:.2f}s")

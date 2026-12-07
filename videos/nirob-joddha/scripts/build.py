@@ -33,17 +33,18 @@ html, js = [], []
 
 # ---------------- scenes ----------------
 DISSOLVE = {"s03": 18, "s05": 18, "s11": 14}           # incoming scene -> frames, centred on the cut
+HK, HW = TL["hook"], TL["hook_words"]
+H = HK["len"]
+# cold-open hook: s11 flash-forward (0 -> H), slow push-in; s01 hard-cuts in at H under a cream flash
+html.append(f'<video id="vhook" class="clip vid" src="build/fit/hook.mp4" muted playsinline data-start="0" data-duration="{T(H + HEAD)}" '
+            f'data-media-start="0" data-track-index="0" style="z-index:0"></video>')
+js.append(f'tl.fromTo("#vhook", {{scale:1}}, {{scale:1.06, duration:{T(H)}, ease:"sine.out", immediateRender:false}}, 0);')
 for i, s in enumerate(S):
     sid, cut, end = s["id"], s["cut"], s["end"]
-    if i == 0:
-        start, mstart = 0.0, HEAD
-    else:
-        start, mstart = cut - HEAD, 0.0
+    start, mstart = cut - HEAD, 0.0
     dur = min(end + HEAD, TOTAL) - start
     html.append(f'<video id="v{sid}" class="clip vid" src="build/fit/{sid}.mp4" muted playsinline data-start="{T(start)}" '
                 f'data-duration="{T(dur)}" data-media-start="{T(mstart)}" data-track-index="{i + 1}" style="z-index:{i + 1}"></video>')
-    if i == 0:
-        continue
     if sid in DISSOLVE:
         d = DISSOLVE[sid] * F
         js.append(f'tl.fromTo("#v{sid}", {{opacity:0}}, {{opacity:1, duration:{T(d)}, ease:"none", immediateRender:false}}, {T(cut - d / 2)});')
@@ -80,7 +81,27 @@ html.append(f'<div id="ov" class="ovl"><i class="cx" style="left:36px;top:36px">
             f'<i class="cx" style="left:36px;bottom:36px">{CROSS}</i><i class="cx" style="right:36px;bottom:36px">{CROSS}</i>'
             f'<div id="pbar"><div id="bar"></div></div>'
             f'<div id="sq"><i style="background:{RED}"></i><i style="background:{BLUE}"></i><i style="background:{GRAY}"></i></div></div>')
-js.append(f'tl.fromTo("#bar", {{scaleX:0}}, {{scaleX:1, duration:{T(VO_END)}, ease:"none", immediateRender:false}}, 0);')
+js.append(f'tl.fromTo("#bar", {{scaleX:0}}, {{scaleX:1, duration:{T(VO_END - H)}, ease:"none", immediateRender:false}}, {T(H)});')
+
+# ---------------- hook overlay (0 -> H) ----------------
+html.append('<div id="hvig" class="fx"></div>')
+js.append(f'tl.set("#hvig", {{opacity:1}}, 0); tl.set("#hvig", {{opacity:0}}, {T(H)});')
+html.append('<div id="hookcap"><div class="hl hl1"><span>৩০ বছরের সঙ্গী…</span></div><div class="hl hl2"><span>কার সাথে কথা বলছেন রাফি চাচা?</span></div></div>')
+js.append(f'tl.fromTo("#hookcap .hl1", {{autoAlpha:0, scale:0.86}}, {{autoAlpha:1, scale:1, duration:{T(8 * F)}, ease:"back.out(1.8)", immediateRender:false}}, 0.033);')
+js.append(f'tl.fromTo("#hookcap .hl2", {{autoAlpha:0, scale:0.86}}, {{autoAlpha:1, scale:1, duration:{T(8 * F)}, ease:"back.out(1.8)", immediateRender:false}}, 0.133);')
+js.append(f'tl.fromTo("#hookcap .hl2 span", {{scale:1}}, {{scale:1.05, duration:0.18, yoyo:true, repeat:1, ease:"sine.inOut", immediateRender:false}}, {T(HW[-1]["end"] + 0.1)});')
+js.append(f'tl.to("#hookcap", {{clipPath:"inset(0 0 100% 0)", duration:0.25, ease:"power2.in"}}, {T(H - 0.45)});')
+js.append(f'tl.set("#hookcap", {{autoAlpha:0}}, {T(H)});')
+hq = " ".join(w["w"] for w in HW)
+html.append(f'<div class="sub quote" id="hsub"><span class="sb">{hq}</span></div>')
+js.append(f'tl.fromTo("#hsub", {{autoAlpha:0, y:8}}, {{autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}}, {T(HW[0]["start"])});')
+js.append(f'tl.set("#hsub", {{autoAlpha:0}}, {T(min(HW[-1]["end"] + 0.5, H - 0.4))});')
+html.append('<div id="hchip"><span>▶ শুরু থেকে দেখুন</span></div>')
+js.append(f'tl.fromTo("#hchip", {{autoAlpha:0, x:-30}}, {{autoAlpha:1, x:0, duration:0.2, ease:"power2.out", immediateRender:false}}, {T(H - 1.4)});')
+js.append(f'tl.set("#hchip", {{autoAlpha:0}}, {T(H)});')
+html.append('<div id="hflash" class="fx"></div>')
+js.append(f'tl.fromTo("#hflash", {{opacity:0}}, {{opacity:0.6, duration:0.1, ease:"sine.in", immediateRender:false}}, {T(H - 0.1)});')
+js.append(f'tl.to("#hflash", {{opacity:0, duration:0.2, ease:"sine.out"}}, {T(H)});')
 js.append(f'tl.set("#ov", {{autoAlpha:0}}, {T(c13)});')
 CHAP = [("s01", "০১", "ভোর"), ("s03", "০২", "স্মৃতি"), ("s05", "০৩", "নীরব সঙ্গী"), ("s09", "০৪", "জীবিকা"), ("s11", "০৫", "গোধূলি")]
 for j, (sid, num, lab) in enumerate(CHAP):
@@ -215,7 +236,7 @@ if DEBUG:
     wd_js = json.dumps([[w["start"], w["end"], w["w"]] for w in WORDS], ensure_ascii=False)
     js.append(f'const SCN = {sc_js}, WDS = {wd_js}; const dp = {{v:0}};')
     js.append(f'tl.fromTo(dp, {{v:0}}, {{v:{TOTAL}, duration:{TOTAL}, ease:"none", immediateRender:false, onUpdate:() => {{ const t = dp.v; '
-              f'let s = SCN[0][1]; for (const c of SCN) if (c[0] <= t + 1e-4) s = c[1]; let w = ""; for (const x of WDS) if (x[0] <= t && t < x[1] + 0.05) w = x[2]; '
+              f'let s = t < SCN[0][0] ? "HOOK" : SCN[0][1]; for (const c of SCN) if (c[0] <= t + 1e-4) s = c[1]; let w = ""; for (const x of WDS) if (x[0] <= t && t < x[1] + 0.05) w = x[2]; '
               f'document.getElementById("dbg").textContent = t.toFixed(2) + "s  " + s + "  " + w; }} }}, 0);')
 
 CSS = f"""
@@ -232,6 +253,15 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:{BLACK}; 
 #flash {{ background:{CREAM}; z-index:20; }}
 #flick {{ background:#000; z-index:21; }}
 #dip {{ background:{NAVY}; z-index:22; }}
+#hvig {{ z-index:19; background:radial-gradient(ellipse at 50% 45%, rgba(20,24,36,0) 55%, rgba(20,24,36,.55) 100%); }}
+#hflash {{ background:{CREAM}; z-index:45; }}
+#hookcap {{ position:absolute; left:60px; width:960px; top:250px; z-index:42; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }}
+.hl {{ visibility:hidden; opacity:0; }}
+.hl span {{ display:inline-block; font-weight:700; line-height:1.3; padding:14px 30px 6px; border-radius:8px; }}
+.hl1 span {{ background:{NAVY}; color:{CREAM}; font-size:52px; }}
+.hl2 span {{ background:{RED}; color:#fff; font-size:64px; box-shadow:0 8px 24px rgba(0,0,0,.35); text-wrap:balance; max-width:960px; }}
+#hchip {{ position:absolute; left:56px; top:64px; z-index:42; visibility:hidden; opacity:0; }}
+#hchip span {{ display:inline-block; background:{CREAM}; color:{NAVY}; font-weight:600; font-size:30px; line-height:1; padding:12px 18px 6px; border-left:6px solid {RED}; }}
 .ovl {{ position:absolute; inset:0; z-index:30; }}
 .cx {{ position:absolute; width:26px; height:26px; display:block; }}
 .cx svg {{ display:block; }}

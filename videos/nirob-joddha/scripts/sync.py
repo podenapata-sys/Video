@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""STRICT VOICEOVER SYNC -> build/timeline.json.
+"""STRICT VOICEOVER SYNC -> build/timeline.json (story times include the 3.0 s cold-open hook offset).
 Line starts: Whisper first-word time snapped to the nearest pause end (build/pauses.json) within +-0.6 s. s07/s08 start inside a
 pause-free phrase, so they use the word time. Cut = line start - 2 frames. Each clip is placed so its action frame (motion peak from
 build/motion.json, chosen near the key word, or a visually judged frame) lands on its key word. Subtitle words use the brief's text,
@@ -134,7 +134,23 @@ for s in scenes:
         s["action_t"] = round(s["cut"] + (s["action_src"] - o) / s["speed"], 3)
         s["action_diff"] = round(s["action_t"] - s["key_t"], 3)
 
-tl = {"fps": FPS, "total": TOTAL, "vo_end": VO_END, "scenes": scenes, "words": SUB}
+# ---- cold-open hook: flash-forward to s11's quote before the story; every story time moves later by HOOK ----
+HOOK = 3.0
+QPH = 15                                                # "আজও তুই আমাকে একা ছাড়িসনি।"
+qw = [w for w in SUB if w["ph"] == QPH]
+s11 = next(s for s in scenes if s["id"] == "s11")
+VO_AT = 0.30                                            # the quote starts 0.30 s into the hook
+hook = {"len": HOOK, "src": "s11", "src_start": round(max(0.0, s11["action_src"] - 0.5), 3),
+        "vo": [qw[0]["start"], qw[-1]["end"]], "vo_at": VO_AT, "pat_t": round(min(s11["action_src"], 0.5), 3)}
+hook_words = [dict(w, start=round(w["start"] - qw[0]["start"] + VO_AT, 3), end=round(w["end"] - qw[0]["start"] + VO_AT, 3)) for w in qw]
+for s in scenes:
+    for k in ("cut", "end", "line_start", "line_end", "key_t", "action_t", "word_t", "pause_end"):
+        if s.get(k) is not None:
+            s[k] = round(s[k] + HOOK, 3)
+for w in SUB:
+    w["start"] = round(w["start"] + HOOK, 3); w["end"] = round(w["end"] + HOOK, 3)
+TOTAL = round(TOTAL + HOOK, 3); VO_END = round(VO_END + HOOK, 3)
+tl = {"fps": FPS, "total": TOTAL, "vo_end": VO_END, "hook": hook, "hook_words": hook_words, "scenes": scenes, "words": SUB}
 (ROOT / "build/timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"{'scene':5} {'first words':18} {'transcript':>10} {'pause end':>9} {'start':>7} {'line end':>8} {'cut':>7}")
 for s in scenes:
