@@ -1,0 +1,7 @@
+assets/raw/
+scenes/
+build/
+.hyperframes/
+out/.*hf-transaction*/
+out/work-*/
+out/master/
