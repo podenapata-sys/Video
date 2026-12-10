@@ -12,7 +12,7 @@ Voice files on the master: vo01_narrator 0.40–14.43, vo02_tanvir 15.63–25.58
 | s02 | তানভীরের | 4.42 | 4.417 | 4.333 | -0.084 | 3.29 | s02 0.00–3.00 s @ 0.911× | 6 |
 | s03 | চট্টগ্রাম | 7.72 | 7.716 | 7.625 | -0.091 | 6.79 | s03 0.00–4.03 s @ 0.75×; s02 3.00–4.42 s @ 1.0× | 6 |
 | call_a | end of vo01 (file) | – | – | 14.417 | – | 1.21 | s04_split 0.00–1.21 s @ 1.0× | 4 |
-| call_b | start of vo02 (file) | – | – | 15.625 | – | 7.29 | **PLACEHOLDER** s04_split 1.20–7.93 s @ 1.0×; hold 0.56 s | cut |
+| call_b | start of vo02 (file) | – | – | 15.625 | – | 7.29 | s04a_lipsync 0.00–7.29 s @ 1.0×; push-in 1.000→1.040 | cut |
 | call_c | vo02 + 7.3 s | – | – | 22.917 | – | 3.25 | s04_split 2.00–5.25 s @ 1.0× | cut |
 | call_d | start of vo03 (file) | – | – | 26.167 | – | 3.83 | s04b_raw 0.00–3.83 s @ 1.0×; push-in 1.000→1.050 | cut |
 | call_e | vo03 + 3.8 s | – | – | 30.000 | – | 7.08 | **PLACEHOLDER** s04_split 0.00–7.08 s @ 1.0× | cut |
@@ -54,12 +54,12 @@ Every place where a visible mouth does not match the voice. Times are film time 
 | from | to | part | footage | what you see |
 |---|---|---|---|---|
 | 0:14.42 | 0:15.62 | call_a | s04_split | split screen: both faces small, mouths not synced |
-| 0:15.62 | 0:22.36 | call_b | s04_split | PLACEHOLDER split screen (lip-synced clip not uploaded yet): mouths not synced |
+| 0:15.62 | 0:22.92 | call_b | s04a_lipsync | lip-synced to vo02, frame-exact (check the pause after ভাই... stays closed) |
 | 0:22.92 | 0:26.17 | call_c | s04_split | split screen: both faces small, mouths not synced |
 | 0:29.17 | 0:29.73 | call_d | s04b_raw | Supplier is speaking but the mouth is closed |
 | 0:30.00 | 0:37.08 | call_e | s04_split | PLACEHOLDER split screen (lip-synced clip not uploaded yet): mouths not synced |
 
-s04a_raw is not used anywhere. Until s04a_lipsync.mp4 / s04a_new.mp4 are uploaded, parts b and e show s04_split as a placeholder (it repeats footage from parts a and c).
+s04a_raw is not used anywhere. Still placeholders (s04_split, waiting for the clip): call_e. Pause check (call_b): stills at vo02+2.0 s show his mouth closed (out/stills/).
 
 ## Sound effects
 
@@ -134,9 +134,9 @@ Brightness at same-location cuts was measured on the fitted clips (mean, 10th an
 |---|---|---|---|---|---|
 | s02 | 0:04.33 | 6-frame dissolve | 54.5 / 56.9 / 58.7 / 60.6 / 62.6 | +1.8 | clean |
 | s03 | 0:07.62 | 6-frame dissolve | 73.3 / 69.7 / 65.8 / 61.3 / 57.4 | -3.9 | clean |
-| call_a | 0:14.42 | 4-frame dissolve | 78.4 / 79.0 / 79.2 / 80.0 / 80.5 | +0.2 | clean |
-| call_b | 0:15.62 | straight cut | 80.9 / 80.9 / 80.7 / 80.6 / 80.7 | -0.3 | clean |
-| call_c | 0:22.92 | straight cut | 80.4 / 80.4 / 80.4 / 80.2 / 80.2 | -0.0 | PLACEHOLDER jump cut: s04_split's held last frame to s04_split at 2.0 s (goes away with s04a_lipsync) |
+| call_a | 0:14.42 | 4-frame dissolve | 78.4 / 79.0 / 79.2 / 80.1 / 80.5 | +0.2 | clean |
+| call_b | 0:15.62 | straight cut | 80.9 / 80.9 / 89.6 / 89.6 / 89.7 | +8.7 | clean |
+| call_c | 0:22.92 | straight cut | 91.0 / 91.1 / 91.1 / 80.2 / 80.2 | -0.0 | clean |
 | call_d | 0:26.17 | straight cut | 80.4 / 80.4 / 80.4 / 84.6 / 84.4 | +0.0 | clean |
 | call_e | 0:30.00 | straight cut | 87.7 / 88.0 / 80.3 / 80.5 / 80.5 | -7.6 | placeholder: the supplier close-up cuts back to the darker s04_split frame (−7.6); this goes away with s04a_new.mp4 |
 | s05 | 0:37.08 | 6-frame dissolve | 76.7 / 73.7 / 70.2 / 67.2 / 64.2 | -3.5 | content: the s05 panic close-up is darker than the call split screen; 6-frame dissolve, no flash |
@@ -169,9 +169,8 @@ Brightness at same-location cuts was measured on the fitted clips (mean, 10th an
 ### Remaining flicker, jitter, warping or brightness jumps
 
 - **0:14.29–0:14.42 (s03 end):** a 3-frame still. s02 runs out of frames exactly here, and the 0.75× interpolation also delivers 3 frames fewer than the section length. It is the last 0.125 s before the 4-frame dissolve into the phone call; barely visible.
+- **0:30.00–0:37.08 (part e):** still the s04_split PLACEHOLDER until s04a_new.mp4 is uploaded. Part b is now the real lip-sync close-up (s04a_lipsync, frame-exact from vo02's start, 1.0×, push-in 1.00→1.04). s04a_raw is not used anywhere.
 - **1:17.21 (s10):** one repeated frame where the 0.85× interpolation runs out of source (s10 ends at 4.03 s). It falls right where the 1.46 s still hold starts, so it reads as the start of the hold.
-- **0:22.92 (call_c):** placeholder jump cut, split screen to split screen (see above). Fixed by s04a_lipsync.mp4.
-- **0:15.62–0:22.92 and 0:30.00–0:37.08:** parts b and e show s04_split as a PLACEHOLDER (yellow label in the preview only). s04a_raw is not used anywhere.
 - **0:01.83–0:02.25 and 0:02.75:** luma steps of up to 10 levels. Not flicker: these are s01's office lights switching off (as in the source).
 - **0:12.83:** a hard edit inside s03, from the seeds close-up to the laptop (as the brief builds it). Not a flicker.
 - **0:46.4, 0:55.6, 1:40.5:** brightness moves of 2–9 levels from the white notification card sliding in, s07 starting its 30% darken over the silence, and the end-card panel rising. All designed, with fades of 6+ frames.

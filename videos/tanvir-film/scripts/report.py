@@ -105,8 +105,9 @@ L.append("|---|---|---|---|---|")
 mmss = lambda x: f"{int(x // 60)}:{x % 60:05.2f}"
 for a, b, sid, clip, why in sorted(mm):
     L.append(f"| {mmss(a)} | {mmss(b)} | {sid} | {clip} | {why} |")
-L.append("\ns04a_raw is not used anywhere. Until s04a_lipsync.mp4 / s04a_new.mp4 are uploaded, parts b and e show s04_split as a "
-         "placeholder (it repeats footage from parts a and c).\n")
+ph = [s["id"] for s in S if s.get("placeholder")]
+L.append("\ns04a_raw is not used anywhere. " + (f"Still placeholders (s04_split, waiting for the clip): {', '.join(ph)}." if ph else "No placeholders left.")
+         + " Pause check (call_b): stills at vo02+2.0 s show his mouth closed (out/stills/).\n")
 
 L.append("## Sound effects\n")
 L.append("| file | at | source | length | level under voice |")

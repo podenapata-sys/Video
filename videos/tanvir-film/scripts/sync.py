@@ -172,7 +172,7 @@ for s in S:
     s["xin"] = XIN.get(s["id"], 0)
     s["split"] = any(p.get("clip") == "s04_split" for p in s["prog"])
     s["placeholder"] = s["id"] in ("call_b", "call_e") and s["split"]
-    if s["id"] == "call_b" and not s["split"]: s["push"] = [1.0, 1.06]
+    if s["id"] == "call_b" and not s["split"]: s["push"] = [1.0, 1.04]
     if s["id"] == "call_d": s["push"] = [1.0, 1.05]
     if s["id"] == "call_e" and not s["split"]: s["push"] = [1.0, 1.05]
     if s["id"] == "s11": s["push"] = [1.0, 1.05]
