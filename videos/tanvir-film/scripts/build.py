@@ -10,7 +10,7 @@ DEBUG = "--debug" in sys.argv
 TL = json.loads((ROOT / "build/timeline.json").read_text(encoding="utf-8"))
 TOTAL, VO_END, S, WORDS, M = TL["total"], TL["vo_end"], TL["scenes"], TL["words"], TL["marks"]
 SC = TL["sc"]
-F = 1 / 30
+F = 1 / TL["fps"]          # 24 fps: every fade/transition below is a whole number of frames
 HEAD = 0.5
 CREAM, RED, BLUE, NAVY, GREEN, BRAND, GRAY, BLACK = "#E6DACB", "#FF3B1F", "#2B36F5", "#141824", "#1F9D57", "#2B3F9E", "#6E6E78", "#111111"
 CLIENT_NAME_EN = "NASIMA JAHANGIR ENTERPRISE"
@@ -38,12 +38,13 @@ for i, s in enumerate(S):
     x = s.get("xin", 0)                                     # incoming transition, frames (0 = straight cut)
     if x and i:
         d = x * F
+        js.append(f'tl.set("#v{sid}", {{opacity:0}}, {T(start)});')     # hidden through its HEAD lead-in until the dissolve starts
         js.append(f'tl.fromTo("#v{sid}", {{opacity:0}}, {{opacity:1, duration:{T(d)}, ease:"none", immediateRender:false}}, {T(cut - d / 2)});')
     elif i:
         js.append(f'tl.set("#v{sid}", {{opacity:0}}, {T(start)}); tl.set("#v{sid}", {{opacity:1}}, {T(cut)});')
-    if s.get("push"):                                       # slow push-in over the section
+    if s.get("push"):                                       # one slow ease-in-out push on the full-res 1080p frame (sub-pixel, no re-sampling steps)
         p0, p1 = s["push"]
-        js.append(f'tl.fromTo("#v{sid}", {{scale:{p0}}}, {{scale:{p1}, duration:{T(end - cut)}, ease:"none", immediateRender:false}}, {T(cut)});')
+        js.append(f'tl.fromTo("#v{sid}", {{scale:{p0}}}, {{scale:{p1}, duration:{T(end - cut)}, ease:"sine.inOut", immediateRender:false}}, {T(cut)});')
 
 # s07 darkens 30% over the 1.5 s silence, then a straight cut to s08 on vo05's first word
 html.append('<div id="dark" class="fx"></div>')
@@ -63,8 +64,9 @@ CHAP = [("s01", "০১", "সংকট"), ("call_a", "০২", "চাপ"), ("
 for j, (sid, num, lab) in enumerate(CHAP):
     a = SC[sid]["cut"]
     b = SC[CHAP[j + 1][0]]["cut"] if j + 1 < len(CHAP) else c16
-    html.append(f'<div class="tag" id="tag{j}"><b>{num}</b><span>{lab}</span></div>')
-    js.append(f'tl.fromTo("#tag{j}", {{autoAlpha:1, clipPath:"inset(0 100% 0 0)"}}, {{clipPath:"inset(0 0% 0 0)", duration:{T(6 * F)}, ease:"power2.out", immediateRender:false}}, {T(a + 0.1)});')
+    html.append(f'<div class="tag" id="tag{j}"><div class="tgi" id="tgi{j}"><b>{num}</b><span>{lab}</span></div></div>')
+    js.append(f'tl.set("#tag{j}", {{autoAlpha:1}}, {T(a + 0.1)});')
+    js.append(f'tl.fromTo("#tgi{j}", {{xPercent:-101}}, {{xPercent:0, duration:{T(6 * F)}, ease:"power2.out", immediateRender:false}}, {T(a + 0.1)});')
     js.append(f'tl.set("#tag{j}", {{autoAlpha:0}}, {T(b)});')
 
 # ---------------- pills ----------------
@@ -75,9 +77,8 @@ html.append('<div class="pill" id="pill2"><span><i class="dot" id="bdot"></i>Shi
 js.append(f'tl.fromTo("#pill2", {{autoAlpha:0, y:-12}}, {{autoAlpha:1, y:0, duration:0.25, ease:"power2.out", immediateRender:false}}, {T(SC["s02"]["cut"] + 0.2)});')
 c_call = SC["call_a"]["cut"]
 js.append(f'tl.set("#pill2", {{autoAlpha:0}}, {T(c_call)});')
-t = SC["s02"]["cut"] + 0.2; k = 0
-while t < c_call - 0.01:
-    js.append(f'tl.set("#bdot", {{opacity:{1 if k % 2 == 0 else 0.15}}}, {T(t)});'); t += 0.4; k += 1
+t0 = SC["s02"]["cut"] + 0.2                                # live dot: smooth sine pulse (no hard blink)
+js.append(f'tl.fromTo("#bdot", {{opacity:1}}, {{opacity:0.25, duration:{T(12 * F)}, ease:"sine.inOut", yoyo:true, repeat:{int((c_call - t0) / (12 * F)) - 1}, immediateRender:false}}, {T(t0)});')
 
 # ---------------- s05 loss counter ----------------
 pl = M["paanch"]
@@ -107,11 +108,11 @@ c8, cardt, c9 = SC["s08"]["cut"], M["card"], SC["s09"]["cut"]
 html.append('<div id="blob" class="fx"></div>')
 js.append(f'tl.fromTo("#blob", {{opacity:0}}, {{opacity:1, duration:0.4, ease:"sine.out", immediateRender:false}}, {T(c8)});')
 js.append(f'tl.to("#blob", {{opacity:0, duration:0.3, ease:"sine.in"}}, {T(cardt)});')
-html.append('<div id="cwrap"><div id="cflt"><div id="card"><img src="brand/business_card_clean.png" alt="NASIMA JAHANGIR ENTERPRISE card" />'
+html.append('<div id="cwrap"><div id="cflt"><div id="cglow"></div><div id="card"><img src="brand/business_card_clean.png" alt="NASIMA JAHANGIR ENTERPRISE card" />'
             '<div id="cedge"></div><div id="shine"></div></div></div></div>')
 js.append(f'tl.set("#cwrap", {{autoAlpha:1}}, {T(cardt)});')
-js.append(f'tl.fromTo("#card", {{scale:0.6, rotationY:70, rotation:-13}}, {{scale:1, rotationY:0, rotation:-13, duration:{T(14 * F)}, ease:"expo.out", immediateRender:false}}, {T(cardt)});')
-js.append(f'tl.fromTo("#card", {{"--g":0.30}}, {{"--g":0.45, duration:1.0, ease:"sine.inOut", yoyo:true, repeat:{max(1, int((c9 - cardt) / 1.0))}, immediateRender:false}}, {T(cardt + 14 * F)});')
+js.append(f'tl.fromTo(["#card", "#cglow"], {{scale:0.6, rotationY:70, rotation:-13}}, {{scale:1, rotationY:0, rotation:-13, duration:{T(14 * F)}, ease:"expo.out", immediateRender:false}}, {T(cardt)});')
+js.append(f'tl.fromTo("#cglow", {{opacity:0.67}}, {{opacity:1, duration:1.0, ease:"sine.inOut", yoyo:true, repeat:{max(1, int((c9 - cardt) / 1.0))}, immediateRender:false}}, {T(cardt + 14 * F)});')
 fl = c9 - cardt
 js.append(f'tl.fromTo("#cflt", {{y:-6, rotation:-1}}, {{y:6, rotation:1, duration:1.5, ease:"sine.inOut", yoyo:true, repeat:{max(1, int(fl / 1.5) + 1)}, immediateRender:false}}, {T(cardt)});')
 js.append(f'tl.fromTo("#shine", {{xPercent:-160}}, {{xPercent:260, duration:0.8, ease:"power2.inOut", immediateRender:false}}, {T(cardt + 14 * F + 0.15)});')
@@ -141,14 +142,26 @@ for n, c in enumerate(TL["subs"]):
     if spk == "tanvir": lab = '<i class="lab lt">তানভীর</i>'
     elif spk == "supplier": lab = '<i class="lab ls">সাপ্লায়ার</i>'
     icon = PHONE if spk == "supplier" else ""
-    cls = "sub split" if c.get("scene") in ("call_a", "call_b3") else "sub"
+    cls = "sub split" if SC[c["scene"]].get("split") else "sub"
     html.append(f'<div class="{cls}" id="sub{n}">{lab}<span class="sb">{icon}{txt}</span></div>')
-    js.append(f'tl.fromTo("#sub{n}", {{autoAlpha:0, y:8}}, {{autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}}, {T(a)});')
+    # fades are 6 frames; a chunk that directly replaces the previous one (no gap) swaps in place instead of dipping
+    prev_end = TL["subs"][n - 1]["end"] if n else -1
+    nxt_start = TL["subs"][n + 1]["start"] if n + 1 < len(TL["subs"]) else 1e9
+    if a - prev_end > F / 2:
+        js.append(f'tl.fromTo("#sub{n}", {{autoAlpha:0, y:8}}, {{autoAlpha:1, y:0, duration:{T(6 * F)}, ease:"power2.out", immediateRender:false}}, {T(a)});')
+    else:
+        js.append(f'tl.set("#sub{n}", {{autoAlpha:1, y:0}}, {T(a)});')
+    if nxt_start - b > F / 2 and b - a > 0.75:
+        js.append(f'tl.to("#sub{n}", {{autoAlpha:0, duration:{T(6 * F)}, ease:"power1.in"}}, {T(b - 6 * F)});')
     js.append(f'tl.set("#sub{n}", {{autoAlpha:0}}, {T(b)});')
     sub_rows.append((a, b, spk or "", txt))
 
 # ---------------- end card ----------------
-js.append(f'tl.fromTo("#vs16", {{filter:"blur(0px) brightness(1)"}}, {{filter:"blur(4px) brightness(0.85)", duration:0.4, ease:"power2.out", immediateRender:false}}, {T(c16)});')
+s16 = SC["s16"]
+html.append(f'<video id="vs16b" class="clip vid" src="build/fit/s16_blur.mp4" muted playsinline data-start="{T(c16 - HEAD)}" '
+            f'data-duration="{T(TOTAL - c16 + HEAD)}" data-media-start="0.000" data-track-index="{len(S)}" style="z-index:{len(S) + 1}"></video>')
+js.append(f'tl.set("#vs16b", {{opacity:0}}, 0);')
+js.append(f'tl.fromTo("#vs16b", {{opacity:0}}, {{opacity:1, duration:{T(10 * F)}, ease:"power2.out", immediateRender:false}}, {T(c16)});')
 PIN = ('<svg class="ico" width="28" height="34" viewBox="0 0 30 36"><path d="M15 34s11-11.2 11-19.5C26 8.1 21.1 3 15 3S4 8.1 4 14.5C4 22.8 15 34 15 34z" '
        'fill="none" stroke="#6E6E78" stroke-width="2.8"/><circle cx="15" cy="14.5" r="4.2" fill="none" stroke="#6E6E78" stroke-width="2.8"/></svg>')
 TEL = '<svg class="ico" width="56" height="56" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#FF3B1F"/></svg>'
@@ -161,20 +174,24 @@ items = [
     f'<div id="e5" class="ei ad">{PIN}<span>{OFFICE}</span></div>',
     f'<div id="e6" class="ei ph">{TEL}<div><i>Hotline</i><span>{HOTLINE}</span></div></div>',
 ]
-html.append(f'<div id="panel">{"".join(items)}</div>')
+html.append(f'<div id="panel">{"".join(f"<div class=ew>{x}</div>" for x in items)}</div>')
 pa = c16 + 0.2
 js.append(f'tl.fromTo("#panel", {{autoAlpha:0, y:1100}}, {{autoAlpha:1, y:0, duration:{T(12 * F)}, ease:"expo.out", immediateRender:false}}, {T(pa)});')
 for k in range(6):
     at = pa + 12 * F + 6 * F + k * 0.35
     if k == 3:
-        js.append(f'tl.fromTo("#e4", {{autoAlpha:1, width:0}}, {{width:480, duration:0.4, ease:"power2.out", immediateRender:false}}, {T(at)});')
+        js.append(f'tl.fromTo("#e4", {{autoAlpha:1, scaleX:0}}, {{scaleX:1, duration:{T(10 * F)}, ease:"power2.out", immediateRender:false}}, {T(at)});')
     else:
-        js.append(f'tl.fromTo("#e{k + 1}", {{autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}}, {{autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, '
-                  f'duration:0.35, ease:"power3.out", immediateRender:false}}, {T(at)});')
+        js.append(f'tl.fromTo("#e{k + 1}", {{autoAlpha:0, yPercent:100}}, {{autoAlpha:1, yPercent:0, '
+                  f'duration:{T(8 * F)}, ease:"power3.out", immediateRender:false}}, {T(at)});')
 
 # ---------------- debug overlay ----------------
 if DEBUG:
     html.append('<div id="dbg"></div>')
+    for s_ in S:                                            # flag placeholder footage in the preview
+        if s_.get("placeholder"):
+            html.append(f'<div class="ph-flag" id="ph{s_["id"]}">PLACEHOLDER — waiting for {"s04a_lipsync.mp4" if s_["id"] == "call_b" else "s04a_new.mp4"}</div>')
+            js.append(f'tl.set("#ph{s_["id"]}", {{autoAlpha:1}}, {T(s_["cut"])}); tl.set("#ph{s_["id"]}", {{autoAlpha:0}}, {T(s_["end"])});')
     sc_js = json.dumps([[s["cut"], s["id"]] for s in S])
     wd_js = json.dumps([[w["start"], w["end"], w["w"]] for w in WORDS], ensure_ascii=False)
     js.append(f'const SCN = {sc_js}, WDS = {wd_js}; const dp = {{v:0}};')
@@ -200,7 +217,8 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:{BLACK}; 
 .cx svg {{ display:block; }}
 #pbar {{ position:absolute; left:0; top:0; width:1080px; height:4px; }}
 #bar {{ width:100%; height:100%; background:{RED}; transform-origin:0 50%; transform:scaleX(0); }}
-.tag {{ position:absolute; left:76px; top:76px; z-index:31; visibility:hidden; opacity:0; display:flex; align-items:stretch; }}
+.tag {{ position:absolute; left:76px; top:76px; z-index:31; visibility:hidden; opacity:0; overflow:hidden; }}
+.tgi {{ display:flex; align-items:stretch; transform:translateX(-101%); }}
 .tag b {{ display:block; background:{BLACK}; color:#fff; font-weight:600; font-size:28px; line-height:1; padding:12px 12px 6px; }}
 .tag span {{ display:block; background:{BLACK}; color:#A9A9B2; font-weight:600; font-size:28px; line-height:1; padding:12px 16px 6px 4px; }}
 .pill {{ position:absolute; left:0; width:1080px; top:200px; z-index:32; text-align:center; visibility:hidden; opacity:0; }}
@@ -221,8 +239,9 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:{BLACK}; 
 #blob::after {{ content:""; position:absolute; left:300px; top:330px; width:580px; height:380px; border-radius:50%; background:rgba(111,168,255,.35); filter:blur(40px); }}
 #cwrap {{ position:absolute; left:242px; width:680px; top:318px; z-index:34; visibility:hidden; opacity:0; perspective:1200px; }}
 #cflt {{ transform:rotate(0deg); }}
-#card {{ --g:0.3; position:relative; width:680px; height:389px; border-radius:22px; overflow:hidden; 
-  box-shadow:0 18px 40px rgba(10,20,60,0.45), 0 0 44px rgba(143,184,255,var(--g)); }}
+#cflt {{ position:relative; }}
+#cglow {{ position:absolute; left:0; top:0; width:680px; height:389px; border-radius:22px; box-shadow:0 0 44px rgba(143,184,255,0.45); opacity:0.67; }}
+#card {{ position:relative; width:680px; height:389px; border-radius:22px; overflow:hidden; box-shadow:0 18px 40px rgba(10,20,60,0.45); }}
 #card img {{ display:block; width:680px; height:389px; }}
 #cedge {{ position:absolute; inset:0; border-radius:22px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.25); }}
 #shine {{ position:absolute; top:-40%; left:0; width:30%; height:180%; background:rgba(255,255,255,.18); transform:skewX(-22deg); }}
@@ -248,19 +267,21 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:{BLACK}; 
 #e1 {{ width:720px; height:auto; display:block; }}
 .sl {{ font-family:"Inter", sans-serif; font-weight:800; font-size:40px; color:{BRAND}; line-height:1.2; }}
 .tr {{ font-weight:700; font-size:48px; color:{NAVY}; line-height:1.4; }}
-.rl {{ height:2px; background:{RED}; width:0; }}
+.ew {{ overflow:hidden; display:flex; justify-content:center; }}
+.rl {{ height:2px; background:{RED}; width:480px; transform:scaleX(0); }}
 .ad {{ display:flex; align-items:center; justify-content:center; gap:12px; font-family:"Inter", sans-serif; font-weight:600; font-size:30px; color:{GRAY}; line-height:1.3; }}
 .ph {{ display:flex; align-items:center; justify-content:center; gap:18px; text-align:left; }}
 .ph i {{ display:block; font-style:normal; font-family:"IBM Plex Mono", monospace; font-weight:500; font-size:24px; color:{GRAY}; line-height:1.2; }}
 .ph span {{ display:block; font-family:"Inter", sans-serif; font-weight:800; font-size:64px; color:{RED}; line-height:1.1; white-space:nowrap; }}
 .ico {{ flex:none; display:block; }}
+.ph-flag {{ position:absolute; left:80px; top:70px; z-index:99; visibility:hidden; opacity:0; background:#FFD400; color:#111; font:800 34px "Inter", sans-serif; padding:10px 16px; border-radius:6px; }}
 #dbg {{ position:absolute; right:80px; top:8px; z-index:99; background:rgba(0,0,0,.75); color:#0f0; font:600 34px "Hind Siliguri", monospace; padding:8px 14px 2px; border-radius:6px; }}
 """
 out = f"""<!doctype html>
 <html lang="bn" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <title>Tanvir — {CLIENT_NAME_EN}</title><style>{CSS}</style></head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="{T(TOTAL)}" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="{T(TOTAL)}" data-width="1080" data-height="1920" data-fps="{TL["fps"]}">
 {chr(10).join(html)}
 <audio id="mix" src="build/mix.wav" data-start="0" data-duration="{T(TOTAL)}" data-track-index="40"></audio>
 </div>

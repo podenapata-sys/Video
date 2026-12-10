@@ -9,7 +9,7 @@ SC, M, S = TL["sc"], TL["marks"], TL["scenes"]
 SF = json.loads((ROOT / "build/sfx_used.json").read_text())
 L = []
 L.append("# Sync report — Tanvir film (NASIMA JAHANGIR ENTERPRISE)\n")
-L.append(f"Total {TL['total']:.2f} s (voice ends {TL['vo_end']:.2f} s + 6.0 s end-card hold). 30 fps, 1080×1920.\n")
+L.append(f"Total {TL['total']:.2f} s (voice ends {TL['vo_end']:.2f} s + 6.0 s end-card hold). 24 fps CFR, 1080×1920, bt709.\n")
 L.append("Voice files on the master: " + ", ".join(f"{k} {a:.2f}–{b:.2f}" for k, (a, b) in TL["voice"].items()) + "\n")
 L.append("## Scenes\n")
 L.append("| scene | anchor word | word time | pause end | cut | offset (cut − word) | length | source range / speed / holds | in |")
@@ -24,10 +24,11 @@ for s in S:
     if a and a[1] != "(start)":
         L.append(f"| {s['id']} | {a[1]} | {a[2]:.2f} | {a[3] if a[3] else '–'} | {s['cut']:.3f} | {s['cut'] - (a[3] or a[2]):+.3f} | {s['len']:.2f} | {pr} | {s['xin'] or 'cut'} |")
     else:
-        lab = {"call_a": "end of vo01 (file)", "call_b1": "start of vo02 (file)", "call_c": "start of vo03 (file)",
-               "call_d": "vo03 + 3.8 s"}.get(s["id"], "pause/word inside vo02" if s["id"].startswith("call_b") else "start")
+        lab = {"call_a": "end of vo01 (file)", "call_b": "start of vo02 (file)", "call_c": "vo02 + 7.3 s",
+               "call_d": "start of vo03 (file)", "call_e": "vo03 + 3.8 s"}.get(s["id"], "start")
+        if s.get("placeholder"): pr = "**PLACEHOLDER** " + pr
         L.append(f"| {s['id']} | {lab} | – | – | {s['cut']:.3f} | – | {s['len']:.2f} | {pr} | {s['xin'] or 'cut'} |")
-L.append("\nEvery anchored cut sits exactly 2 frames (0.067 s) before its anchor (word, or the pause end it snaps to). "
+L.append("\nEvery anchored cut sits exactly 2 frames (0.083 s at 24 fps) before its anchor (word, or the pause end it snaps to). "
          "All anchors are within ±0.3 s.\n")
 L.append("## Action landings\n")
 L.append("| moment | lands at | target word | target time | diff |")
@@ -49,8 +50,8 @@ L.append("\n**s10 note:** the grab only lifts clean at 3.5 s of the 4.03 s clip.
 L.append("**s09 note:** the narrator says \"সাথে সাথে\" at %.2f s, 0.34 s after the tap; the phone reaches his ear on \"কল দেন\".\n" % wt("সাথে", 65))
 
 # ---- mouth / voice mismatches ----
-OPEN = {"s04a_raw": [(0.75, 3.0, "open"), (4.75, 5.0, "slightly open")], "s04b_raw": [(0.0, 3.0, "moving")]}
-VIS = {"s04a_raw": "tanvir", "s04b_raw": "supplier"}
+OPEN = {"s04b_raw": [(0.0, 3.0, "moving")], "s04a_new": []}     # s04a_new: mouth closed the whole clip (per the brief)
+VIS = {"s04b_raw": "supplier", "s04a_new": "tanvir"}
 def speech(spk):
     seg = []
     for w in W:
@@ -91,7 +92,11 @@ for s in S:
                     if q1 - q0 > 0.25:
                         mm.append((q0, q1, s["id"], p["clip"], f"{who.capitalize()} is speaking but the mouth is closed"))
         elif p["clip"] == "s04_split":
-            mm.append((a0, b0, s["id"], p["clip"], "split screen: both faces small, mouths not synced (as agreed in the fallback)"))
+            why = ("PLACEHOLDER split screen (lip-synced clip not uploaded yet): mouths not synced" if s.get("placeholder")
+                   else "split screen: both faces small, mouths not synced")
+            mm.append((a0, b0, s["id"], p["clip"], why))
+        elif p["clip"] == "s04a_lipsync":
+            mm.append((a0, b0, s["id"], p["clip"], "lip-synced to vo02, frame-exact (check the pause after ভাই... stays closed)"))
         t = b0
 L.append("## Mouth vs voice (phone call, no lip sync)\n")
 L.append("Every place where a visible mouth does not match the voice. Times are film time (m:ss.ss).\n")
@@ -100,8 +105,8 @@ L.append("|---|---|---|---|---|")
 mmss = lambda x: f"{int(x // 60)}:{x % 60:05.2f}"
 for a, b, sid, clip, why in sorted(mm):
     L.append(f"| {mmss(a)} | {mmss(b)} | {sid} | {clip} | {why} |")
-L.append("\nRe-used footage: part d (s04a_raw 2.40–7.93 s, as the brief fixes it) repeats frames already used in part b "
-         "(s04a_raw 1.86–4.05, 5.25–6.88 s), about 4–12 s apart.\n")
+L.append("\ns04a_raw is not used anywhere. Until s04a_lipsync.mp4 / s04a_new.mp4 are uploaded, parts b and e show s04_split as a "
+         "placeholder (it repeats footage from parts a and c).\n")
 
 L.append("## Sound effects\n")
 L.append("| file | at | source | length | level under voice |")
@@ -109,7 +114,26 @@ L.append("|---|---|---|---|---|")
 for e in SF["used"]:
     L.append(f"| {e['file']} | {e['at']:.2f} | {e['src']:.2f} s | {e['dur']:.2f} s | {e['db']} dB{' (grows ' + str(e['ramp']) + '→0 dB)' if e.get('ramp') else ''} |")
 L.append(f"\nMissing (skipped): {', '.join(SF['missing']) or 'none'}. dial_tone is only 1.0 s long (brief asked 2 s); used whole, never looped.\n")
-L.append(f"Music: music_A_tension 0–{M['sil_a']:.2f} s (6-frame fade into the silence); music_B_hope from {M['sil_b']:.2f} s "
+L.append(f"Music: music_A_tension 0–{M['sil_a']:.2f} s (6-frame = 0.25 s fade into the silence); music_B_hope from {M['sil_b']:.2f} s "
          f"(source offset {SF['music_B_offset']:.1f} s so its loudest 4 s sit on s15), 2.5 s fade-out. Ducking −16 dB under speech, −9 dB in pauses.\n")
+# ---- smoothness / QA (build/qa/qa.json from cutcheck.py, build/qa/findings.json = what the frame-by-frame review found) ----
+QJ, FJ = ROOT / "build/qa/qa.json", ROOT / "build/qa/findings.json"
+if QJ.exists():
+    Q = json.loads(QJ.read_text(encoding="utf-8")); FD = json.loads(FJ.read_text(encoding="utf-8")) if FJ.exists() else {}
+    L.append("## Smoothness and flicker pass\n")
+    for line in FD.get("intro", []): L.append(line)
+    L.append("\n### Every cut, 2 frames before and 2 after\n")
+    L.append("| cut into | at | transition | luma −2 … +2 | jump at the cut | verdict |")
+    L.append("|---|---|---|---|---|---|")
+    for c in Q["cuts"]:
+        tr = f"{c['xin']}-frame dissolve" if c["xin"] else "straight cut"
+        L.append(f"| {c['scene']} | {c['t']} | {tr} | {' / '.join(str(x) for x in c['luma'])} | {c['jump']:+.1f} | {FD.get('cuts', {}).get(c['scene'], 'clean')} |")
+    L.append("\n### Re-timed clips, frame by frame\n")
+    L.append("| scene | speed | method | span | verdict |")
+    L.append("|---|---|---|---|---|")
+    for r in FD.get("retimed", []): L.append("| " + " | ".join(r) + " |")
+    L.append("\n### Remaining flicker, jitter, warping or brightness jumps\n")
+    for line in FD.get("remaining", ["None found."]): L.append(f"- {line}")
+    L.append("")
 (ROOT / "build/sync-report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("\n".join(L[-60:]))

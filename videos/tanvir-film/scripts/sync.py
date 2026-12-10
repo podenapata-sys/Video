@@ -7,7 +7,7 @@ Subtitle words use corrected text mapped onto Whisper's word times. Token syntax
 import json, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-FPS = 30; F = 1 / FPS
+FPS = 24; F = 1 / FPS
 W = json.loads((ROOT / "build/words.json").read_text(encoding="utf-8"))
 P = json.loads((ROOT / "build/pauses.json").read_text())
 
@@ -98,22 +98,23 @@ for sid, txt, after in ANCH:
     wt_, pe, c = anchor(txt, after)
     cut[sid] = c; rep.append((sid, txt, wt_, pe, c))
 v1, v2, v3, v4, v5 = (VB[f"vo0{i}_" + ("tanvir" if i == 2 else "supplier" if i == 3 else "narrator")] for i in range(1, 6))
-# phone call block (fallback, no lip sync): file boundaries; parts b/d from the s04a mouth analysis
+# phone call block, from the voice-file boundaries:
+#  a) s04_split 0-1.2 (ring)            b) vo02 0-7.3 s: s04a_lipsync, frame-exact, 1.0x
+#  c) rest of vo02: s04_split from 2.0  d) vo03 first 3.8 s: s04b_raw (supplier)
+#  e) supplier continues off-screen: s04a_new 0-8.0 (mouth closed), >= 0.8x to fill, then hold, push-in 1.00->1.05
+# s04a_raw is no longer used. Missing clips fall back (lipsync -> s04a_new 0-7.3 -> s04_split placeholder).
+HAVE = lambda c: (ROOT / f"scenes/{c}.mp4").exists()
+B_CLIP = "s04a_lipsync" if HAVE("s04a_lipsync") else "s04a_new" if HAVE("s04a_new") else None
+E_CLIP = "s04a_new" if HAVE("s04a_new") else None
 cut["call_a"] = round(v1[1], 3)                 # end of vo01
 b0 = round(v2[0], 3)                            # start of vo02
-sp = lambda text, after: word(text, after)
-t_pause1 = round(P[[i for i, p in enumerate(P) if p["start"] > b0][0]]["start"], 3)        # pause after "ভাই..."
-t_shun = round(word("শুনুন", b0)["start"], 3)
-t_jah = round(word("জাহাজের", b0)["start"], 3)
-t_p3 = round([p for p in P if p["start"] > t_jah][0]["start"], 3)                           # pause after the long line
-t_apn = round(word("আপনাদের", b0)["start"], 3)
-cut.update({"call_b1": b0, "call_b2": t_pause1, "call_b3": t_shun, "call_b4": t_p3, "call_b5": t_apn,
-            "call_c": round(v3[0], 3), "call_d": round(v3[0] + 3.8, 3)})
-ORDER = ["s01", "s02", "s03", "call_a", "call_b1", "call_b2", "call_b3", "call_b4", "call_b5", "call_c", "call_d",
+cut.update({"call_b": b0, "call_c": round(b0 + 7.3, 3), "call_d": round(v3[0], 3), "call_e": round(v3[0] + 3.8, 3)})
+ORDER = ["s01", "s02", "s03", "call_a", "call_b", "call_c", "call_d", "call_e",
          "s05", "s06", "s07", "s08", "s09", "s11", "s10", "s12", "s13", "s14", "s15", "s16"]
 S = []
-for i, sid in enumerate(ORDER):
-    S.append({"id": sid, "cut": cut[sid]})
+for i, sid in enumerate(ORDER):                  # cuts sit on the 24 fps frame grid
+    S.append({"id": sid, "cut": round(round(cut[sid] * FPS) / FPS, 4)})
+TOTAL = round(round(TOTAL * FPS) / FPS, 4)
 for i, s in enumerate(S):
     s["end"] = S[i + 1]["cut"] if i + 1 < len(S) else TOTAL
     s["len"] = round(s["end"] - s["cut"], 3)
@@ -131,32 +132,30 @@ def fill(sid, a, r, clip=None, maxb=None, pre=None):
     else:
         prog.append(CLIP(clip, a, b, r))
     return prog
-VO2_PUSH = lambda t: round(1 + 0.06 * (t - v2[0]) / (v2[1] - v2[0]), 4)
 PROG = {
     "s01": fill("s01", 0.0, 1.5, maxb=8.0),
     "s02": [CLIP("s02", 0.0, 3.0, round(3.0 / L("s02"), 3))] if 3.0 / L("s02") >= 0.75 else fill("s02", 0.0, 0.75, maxb=3.0),
     "s03": [CLIP("s03", 0.0, 4.03, 0.75), CLIP("s02", 3.0, round(3.0 + L("s03") - 4.03 / 0.75, 3), 1.0)],
     "call_a": [CLIP("s04_split", 0.0, L("call_a"), 1.0)],
-    "call_b1": [CLIP("s04a_raw", 0.62, 0.62 + L("call_b1") * 0.78, 0.78)],
-    "call_b2": [CLIP("s04a_raw", 5.25, 5.25 + L("call_b2") * 0.78, 0.78)],
-    "call_b3": [CLIP("s04_split", 1.2, 1.2 + L("call_b3"), 1.0)],
-    "call_b4": [CLIP("s04a_raw", 6.20, 6.20 + L("call_b4") * 0.78, 0.78)],
-    "call_b5": [CLIP("s04a_raw", 0.62 + L("call_b1") * 0.78, 0.62 + (L("call_b1") + L("call_b5")) * 0.78, 0.78)],
-    "call_c": [CLIP("s04b_raw", 0.0, 3.8, round(3.8 / L("call_c"), 4))],
-    "call_d": fill("call_d", 2.4, 0.78, clip="s04a_raw", maxb=7.93),
+    "call_b": ([CLIP(B_CLIP, 0.0, L("call_b"), 1.0)] if B_CLIP else
+               [CLIP("s04_split", 1.2, 7.93, 1.0), {"hold": round(L("call_b") - 6.73, 3)}]),     # PLACEHOLDER
+    "call_c": [CLIP("s04_split", 2.0, 2.0 + L("call_c"), 1.0)],
+    "call_d": [CLIP("s04b_raw", 0.0, L("call_d"), 1.0)],            # 3.8 s at 0.99x was interpolated for nothing: play 1:1
+    "call_e": (fill("call_e", 0.0, max(0.8, min(1.0, 8.0 / L("call_e"))), clip=E_CLIP, maxb=8.0) if E_CLIP else
+               [CLIP("s04_split", 0.0, L("call_e"), 1.0)]),                                      # PLACEHOLDER
     "s05": fill("s05", 0.0, 1.0, maxb=7.93),
     "s06": fill("s06", 0.0, 1.0, maxb=7.93),
     "s07": fill("s07", 0.0, 1.0, maxb=7.93),
     "s08": fill("s08", 0.0, 1.0, maxb=7.93),
     "s09": fill("s09", 1.0, 1.0, maxb=5.0),
 }
-# s11: press (src 0.45) lands on "অটো": hold the first frame, then 0.65x, then hold
+# s11: press (src 0.45) lands on "অটো": hold the first frame, then 1.0x (0.65x interpolation warped the gloved thumb)
 auto_t = word("অটো", 67.0)["start"]
-pre11 = round(max(0.0, auto_t - SC["s11"]["cut"] - 0.45 / 0.65), 3)
-PROG["s11"] = fill("s11", 0.0, 0.65, maxb=3.3, pre=pre11)
+pre11 = round(max(0.0, auto_t - SC["s11"]["cut"] - 0.45), 3)
+PROG["s11"] = fill("s11", 0.0, 1.0, maxb=3.3, pre=pre11)
 PROG["s10"] = fill("s10", 0.0, 0.85, maxb=4.03, pre=0.8)
 PROG["s12"] = fill("s12", 0.5, 1.0, maxb=5.7)
-PROG["s13"] = fill("s13", 0.0, 0.95, maxb=7.93)
+PROG["s13"] = fill("s13", 0.0, 1.0, maxb=7.93)                  # 0.95x interpolation ghosted the toolbox: 1.0x + hold
 # s14: lid shut (src 4.9) lands on "সুনাম"
 sunam = word("সুনাম", 90.0)["start"]
 a14 = round(max(0.0, 4.9 - (sunam - SC["s14"]["cut"])), 3)
@@ -167,13 +166,15 @@ r15 = round(max(0.75, min(1.0, 1.5 / (priyo - SC["s15"]["cut"]))), 3)
 PROG["s15"] = fill("s15", 0.0, r15, maxb=7.93)
 PROG["s16"] = fill("s16", 0.0, 1.0, maxb=7.93)
 XIN = {"s02": 6, "s03": 6, "call_a": 4, "s05": 6, "s06": 6, "s07": 4, "s09": 0, "s11": 6, "s10": 6, "s12": 6, "s13": 6,
-       "s14": 12, "s15": 6, "s16": 14}
+       "s14": 12, "s15": 6, "s16": 14}   # frames at 24 fps (6 f = 0.25 s)
 for s in S:
     s["prog"] = PROG[s["id"]]
     s["xin"] = XIN.get(s["id"], 0)
-    if s["id"] in ("call_b1", "call_b2", "call_b4", "call_b5"):
-        s["push"] = [VO2_PUSH(s["cut"]), VO2_PUSH(s["end"])]
-    if s["id"] == "call_c": s["push"] = [1.0, 1.05]
+    s["split"] = any(p.get("clip") == "s04_split" for p in s["prog"])
+    s["placeholder"] = s["id"] in ("call_b", "call_e") and s["split"]
+    if s["id"] == "call_b" and not s["split"]: s["push"] = [1.0, 1.06]
+    if s["id"] == "call_d": s["push"] = [1.0, 1.05]
+    if s["id"] == "call_e" and not s["split"]: s["push"] = [1.0, 1.05]
     if s["id"] == "s11": s["push"] = [1.0, 1.05]
     if s["id"] == "s13": s["zoom"] = {"s": 1.16, "ax": 0.0, "ay": 1.0}
 
@@ -200,7 +201,7 @@ marks = {"sil_a": v4[1], "sil_b": v5[0], "paanch": paanch, "notes": round(SC["s0
 # a short clause (<= 2 words) joins its neighbour in the same phrase and scene when the result stays <= 7 words.
 NUMW = ("পাঁচ", "দশ", "চব্বিশ", "পাঁচ-দশ", "একের", "শতভাগ", "প্রতি")
 c16 = SC["s16"]["cut"]
-CALL = lambda sid: "call" if sid.startswith("call_b") else sid      # the jump cuts inside part b keep one subtitle flow
+CALL = lambda sid: "call" if sid in ("call_b", "call_c") else sid      # the jump cuts inside part b keep one subtitle flow
 def scene_of(t):
     return [s for s in S if s["cut"] <= t + 1e-6][-1]["id"]
 clauses, cur = [], []
@@ -269,7 +270,7 @@ SFX = [
     fx("party_ambience", c["s15"]["cut"], c["s15"]["len"] + 1.0, db=14, src=1.0, fade=1.0),
     fx("endcard_whoosh", c16 + 0.2 - 0.25, 1.3, db=10, fade=0.4),
 ]
-tl = {"fps": FPS, "total": TOTAL, "vo_end": VO_END, "voice": {k: list(v) for k, v in VB.items()}, "marks": marks,
+tl = {"fps": FPS, "b_clip": B_CLIP, "e_clip": E_CLIP, "total": TOTAL, "vo_end": VO_END, "voice": {k: list(v) for k, v in VB.items()}, "marks": marks,
       "scenes": S, "sc": SC, "words": SUB, "subs": subs, "sfx": SFX, "anchors": rep}
 (ROOT / "build/timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"{'scene':8} {'anchor':12} {'word':>7} {'pause':>7} {'cut':>8} {'len':>6}  program")

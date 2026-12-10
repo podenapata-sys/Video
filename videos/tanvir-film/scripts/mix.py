@@ -32,7 +32,7 @@ t = np.arange(len(env)) * 0.05
 sil_a = V["vo04_narrator"][1]; sil_b = V["vo05_narrator"][0]           # the 1.5 s silence
 mus = np.zeros((N, 2), np.float32)
 A = load(ROOT / "audio/music_A_tension.mp3"); la = int(sil_a * SR)
-a = A[:la].copy(); fo = int(6 / 30 * SR); a[-fo:] *= np.linspace(1, 0, fo)[:, None]; mus[:la] += a
+a = A[:la].copy(); fo = int(6 / TL["fps"] * SR); a[-fo:] *= np.linspace(1, 0, fo)[:, None]; mus[:la] += a
 B = load(ROOT / "audio/music_B_hope.mp3")
 # loudest 4 s window of B (after its first 10 s) lands on the s15 key moment
 s15 = TL["sc"]["s15"]["cut"] + 1.5
