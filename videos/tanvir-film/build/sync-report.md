@@ -23,7 +23,7 @@ Voice files on the master: vo01_narrator 0.40–14.43, vo02_tanvir 15.63–25.58
 | s06 | একদিকে | 45.13 | – | 45.065 | -0.067 | 5.92 | s06 0.00–5.92 s @ 1.0× | 6 |
 | s07 | সব | 51.05 | – | 50.985 | -0.067 | 6.17 | s07 0.00–6.17 s @ 1.0× | 4 |
 | s08 | ঠিক | 57.22 | 57.218 | 57.151 | -0.067 | 6.64 | s08 0.00–6.64 s @ 1.0× | cut |
-| s09 | এক | 63.86 | 63.861 | 63.794 | -0.067 | 3.83 | s09 1.00–4.83 s @ 1.0× | 6 |
+| s09 | এক | 63.86 | 63.861 | 63.794 | -0.067 | 3.83 | s09 1.00–4.83 s @ 1.0× | cut |
 | s11 | চট্টগ্রাম | 67.69 | 67.689 | 67.622 | -0.067 | 4.17 | hold first frame 1.39 s; s11 0.00–1.81 s @ 0.65×; push-in 1.000→1.050 | 6 |
 | s10 | শতভাগ | 71.86 | – | 71.792 | -0.067 | 7.02 | hold first frame 0.80 s; s10 0.00–4.03 s @ 0.85×; hold 1.48 s | 6 |
 | s12 | জাহাজের | 78.88 | – | 78.812 | -0.067 | 4.80 | s12 0.50–5.30 s @ 1.0× | 6 |
@@ -96,24 +96,3 @@ Missing (skipped): success_chime. dial_tone is only 1.0 s long (brief asked 2 s)
 
 Music: music_A_tension 0–55.64 s (6-frame fade into the silence); music_B_hope from 57.14 s (source offset 35.8 s so its loudest 4 s sit on s15), 2.5 s fade-out. Ducking −16 dB under speech, −9 dB in pauses.
 
-## Deliverables
-
-- `out/master/tanvir-film-9x16-crf17.mp4` (not in git, 133 MB): 1080×1920, 30 fps, H.264 High CRF 17, AAC 48 kHz 320 kbps, −14.0 LUFS integrated, −1.3 dBTP.
-- `out/tanvir-film-9x16.mp4` (git copy, 91 MB, 2-pass 6.2 Mbps; GitHub refuses files over 100 MB). Same audio.
-- `out/contact-sheet.jpg`: one frame per scene + the end card.
-- `build/sync-preview-540.mp4`: 540×960 sync preview with the debug overlay (time · scene · current word).
-
-## Deviations from the brief (and why)
-
-1. **No lip sync**: the user's fallback for the phone call (parts a–d) is used; mismatches are listed above.
-2. **vo02 word at 18.43 s**: Whisper heard "সুনাম" / "হাম"; the subtitle says **"শুনুন।"**. Please confirm by ear.
-3. **s08 card**: the AI card in s08 is about 560×320 px, tilted −14° and drifting, centred at about (580, 515). A 640 px card centred at −6° would leave its corners visible after 4.0 s, so the real card is **680 px wide, −13°, centred at (582, 512)**, which covers it in every frame. "One Call Changes Everything." sits at y ≈ 790, above his face (hairline only).
-4. **s13**: the red hook reaches x ≈ 640–720 of the 720 px source, so 108% bottom-left still showed it. **116% from bottom-left** hides it in every frame checked.
-5. **s10**: the lift lands on "একটি দানাও সাগরে ঝরে না", not "জিরো লিকেজ" (see Action landings).
-6. **s11**: the brief's ~5.2 s section is 4.17 s here. The press lands exactly on "অটো" by holding the first frame 1.39 s (with a 1.00→1.05 push-in), then 0.65×.
-7. **s01**: the section is 4.35 s, so 1.5× plays 0–6.53 s (the lights go off at 2.0 and 2.85 s), not just 0–5.0 s.
-8. **s03**: the section is 6.78 s, so the s02 leak close-up part is shortened to 3.00–4.41 s, as the brief allows.
-9. **Missing SFX**: success_chime (not in Sound_Effects.zip), skipped. dial_tone is 1 s, not 2 s.
-10. **Transitions**: "N-frame cut" is read as an N-frame quick crossfade centred on the cut; phone-call internals are straight cuts.
-11. **Transcription** used openai-whisper large-v3 (faster-whisper medium gave unusable Bangla); subtitle text was corrected by hand.
-12. The red-orange #FF3B1F on cream (slogan dots, hotline) is 2.59:1 contrast, as specified by the palette (check flags it as a warning).

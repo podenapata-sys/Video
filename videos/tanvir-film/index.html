@@ -30,11 +30,11 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#111111; }
 #lnum { font-family:"Inter", sans-serif; font-weight:800; font-size:104px; line-height:1.05; color:#fff; white-space:nowrap; font-variant-numeric:tabular-nums; }
 #lnum .tk { font-family:"Hind Siliguri", sans-serif; font-weight:700; }
 #lsub { font-family:"Inter", sans-serif; font-weight:600; font-size:30px; color:#fff; opacity:.9; letter-spacing:.12em; text-transform:uppercase; margin-top:6px; }
-#notes { position:absolute; left:110px; width:860px; top:150px; z-index:33; display:flex; flex-direction:column; gap:16px; }
+#notes { position:absolute; left:90px; width:900px; top:150px; z-index:33; display:flex; flex-direction:column; gap:16px; }
 .note { visibility:hidden; opacity:0; background:#fff; border-radius:16px; padding:20px 26px; box-shadow:0 10px 26px rgba(0,0,0,.35); display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
 .note .rd { display:block; width:16px; height:16px; border-radius:50%; background:#FF3B1F; }
-.note .nt { font-family:"Inter", sans-serif; font-weight:600; font-size:24px; color:#141824; line-height:1.2; }
-.note .nb { flex-basis:100%; font-family:"Hind Siliguri", sans-serif; font-weight:500; font-size:30px; color:#141824; line-height:1.45; }
+.note .nt { font-family:"Inter", sans-serif; font-weight:600; font-size:26px; color:#141824; line-height:1.2; }
+.note .nb { flex-basis:100%; font-family:"Hind Siliguri", sans-serif; font-weight:500; font-size:28px; color:#141824; line-height:1.45; }
 #blob { z-index:26; }
 #blob::after { content:""; position:absolute; left:300px; top:330px; width:580px; height:380px; border-radius:50%; background:rgba(111,168,255,.35); filter:blur(40px); }
 #cwrap { position:absolute; left:242px; width:680px; top:318px; z-index:34; visibility:hidden; opacity:0; perspective:1200px; }
@@ -60,8 +60,8 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#111111; }
 .lab { display:table; margin:0 auto 8px; font-style:normal; font-weight:600; font-size:24px; line-height:1; padding:9px 14px 5px; border-radius:4px; }
 .lt { background:#2B36F5; color:#E6DACB; }
 .ls { background:#6E6E78; color:#E6DACB; }
-#panel { position:absolute; left:80px; width:920px; top:540px; z-index:50; visibility:hidden; opacity:0; background:#E6DACB; border-radius:24px;
-  box-shadow:0 12px 32px rgba(20,24,36,0.35); padding:64px 40px 64px; display:flex; flex-direction:column; align-items:center; gap:30px; text-align:center; }
+#panel { position:absolute; left:80px; width:920px; top:830px; z-index:50; visibility:hidden; opacity:0; background:#E6DACB; border-radius:24px;
+  box-shadow:0 12px 32px rgba(20,24,36,0.35); padding:52px 40px 52px; display:flex; flex-direction:column; align-items:center; gap:26px; text-align:center; }
 .ei { visibility:hidden; opacity:0; }
 #e1 { width:720px; height:auto; display:block; }
 .sl { font-family:"Inter", sans-serif; font-weight:800; font-size:40px; color:#2B3F9E; line-height:1.2; }
@@ -72,7 +72,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#111111; }
 .ph i { display:block; font-style:normal; font-family:"IBM Plex Mono", monospace; font-weight:500; font-size:24px; color:#6E6E78; line-height:1.2; }
 .ph span { display:block; font-family:"Inter", sans-serif; font-weight:800; font-size:64px; color:#FF3B1F; line-height:1.1; white-space:nowrap; }
 .ico { flex:none; display:block; }
-#dbg { position:absolute; right:20px; top:120px; z-index:99; background:rgba(0,0,0,.75); color:#0f0; font:600 34px "Hind Siliguri", monospace; padding:8px 14px 2px; border-radius:6px; }
+#dbg { position:absolute; right:80px; top:8px; z-index:99; background:rgba(0,0,0,.75); color:#0f0; font:600 34px "Hind Siliguri", monospace; padding:8px 14px 2px; border-radius:6px; }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="111.254" data-width="1080" data-height="1920">
@@ -182,7 +182,7 @@ tl.fromTo("#vs05", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immedia
 tl.fromTo("#vs06", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 44.965);
 tl.fromTo("#vs07", {opacity:0}, {opacity:1, duration:0.133, ease:"none", immediateRender:false}, 50.918);
 tl.set("#vs08", {opacity:0}, 56.651); tl.set("#vs08", {opacity:1}, 57.151);
-tl.fromTo("#vs09", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 63.694);
+tl.set("#vs09", {opacity:0}, 63.294); tl.set("#vs09", {opacity:1}, 63.794);
 tl.fromTo("#vs11", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 67.522);
 tl.fromTo("#vs11", {scale:1.0}, {scale:1.05, duration:4.170, ease:"none", immediateRender:false}, 67.622);
 tl.fromTo("#vs10", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 71.692);
@@ -256,9 +256,9 @@ tl.fromTo("#occi", {yPercent:110}, {yPercent:0, duration:0.333, ease:"power3.out
 tl.set("#occ", {autoAlpha:0}, 63.794);
 tl.fromTo("#chip0", {autoAlpha:0, scale:0.8}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.7)", immediateRender:false}, 73.159);
 tl.set("#chip0", {autoAlpha:0}, 78.812);
-tl.fromTo("#chip1", {autoAlpha:0, scale:0.8}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.7)", immediateRender:false}, 79.212);
+tl.fromTo("#chip1", {autoAlpha:0, scale:0.8}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.7)", immediateRender:false}, 78.812);
 tl.set("#chip1", {autoAlpha:0}, 83.612);
-tl.fromTo("#chip2", {autoAlpha:0, scale:0.8}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.7)", immediateRender:false}, 84.012);
+tl.fromTo("#chip2", {autoAlpha:0, scale:0.8}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.7)", immediateRender:false}, 83.612);
 tl.set("#chip2", {autoAlpha:0}, 91.985);
 tl.fromTo("#gpan", {autoAlpha:0, scale:0.85}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.6)", immediateRender:false}, 92.485);
 tl.set("#gpan", {autoAlpha:0}, 96.375);
@@ -342,12 +342,12 @@ tl.fromTo("#sub38", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"
 tl.set("#sub38", {autoAlpha:0}, 99.912);
 tl.fromTo("#vs16", {filter:"blur(0px) brightness(1)"}, {filter:"blur(4px) brightness(0.85)", duration:0.4, ease:"power2.out", immediateRender:false}, 100.123);
 tl.fromTo("#panel", {autoAlpha:0, y:1100}, {autoAlpha:1, y:0, duration:0.400, ease:"expo.out", immediateRender:false}, 100.323);
-tl.fromTo("#e1", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 100.823);
-tl.fromTo("#e2", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 101.173);
-tl.fromTo("#e3", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 101.523);
-tl.fromTo("#e4", {autoAlpha:1, width:0}, {width:480, duration:0.4, ease:"power2.out", immediateRender:false}, 101.873);
-tl.fromTo("#e5", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 102.223);
-tl.fromTo("#e6", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 102.573);
+tl.fromTo("#e1", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 100.923);
+tl.fromTo("#e2", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 101.273);
+tl.fromTo("#e3", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 101.623);
+tl.fromTo("#e4", {autoAlpha:1, width:0}, {width:480, duration:0.4, ease:"power2.out", immediateRender:false}, 101.973);
+tl.fromTo("#e5", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 102.323);
+tl.fromTo("#e6", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 102.673);
 tl.set({}, {}, 111.254);
 window.__timelines["main"] = tl;
 </script>

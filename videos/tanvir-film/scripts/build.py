@@ -123,8 +123,8 @@ js.append(f'tl.set("#occ", {{autoAlpha:0}}, {T(c9)});')
 
 # ---------------- green chips ----------------
 CHECK = '<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#1F9D57" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-for j, (sid, txt, at) in enumerate([("s10", "Zero Leakage", M["zero"]), ("s12", "On-Deck Supervision", SC["s12"]["cut"] + 0.4),
-                                    ("s13", "24/7 Ready Technical Team", SC["s13"]["cut"] + 0.4)]):
+for j, (sid, txt, at) in enumerate([("s10", "Zero Leakage", M["zero"]), ("s12", "On-Deck Supervision", SC["s12"]["cut"]),
+                                    ("s13", "24/7 Ready Technical Team", SC["s13"]["cut"])]):
     html.append(f'<div class="chip" id="chip{j}"><span>{CHECK}<em>{txt}</em></span></div>')
     js.append(f'tl.fromTo("#chip{j}", {{autoAlpha:0, scale:0.8}}, {{autoAlpha:1, scale:1, duration:{T(8 * F)}, ease:"back.out(1.7)", immediateRender:false}}, {T(at)});')
     js.append(f'tl.set("#chip{j}", {{autoAlpha:0}}, {T(SC[sid]["end"])});')
@@ -165,7 +165,7 @@ html.append(f'<div id="panel">{"".join(items)}</div>')
 pa = c16 + 0.2
 js.append(f'tl.fromTo("#panel", {{autoAlpha:0, y:1100}}, {{autoAlpha:1, y:0, duration:{T(12 * F)}, ease:"expo.out", immediateRender:false}}, {T(pa)});')
 for k in range(6):
-    at = pa + 12 * F + 0.1 + k * 0.35
+    at = pa + 12 * F + 6 * F + k * 0.35
     if k == 3:
         js.append(f'tl.fromTo("#e4", {{autoAlpha:1, width:0}}, {{width:480, duration:0.4, ease:"power2.out", immediateRender:false}}, {T(at)});')
     else:
@@ -212,11 +212,11 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:{BLACK}; 
 #lnum {{ font-family:"Inter", sans-serif; font-weight:800; font-size:104px; line-height:1.05; color:#fff; white-space:nowrap; font-variant-numeric:tabular-nums; }}
 #lnum .tk {{ font-family:"Hind Siliguri", sans-serif; font-weight:700; }}
 #lsub {{ font-family:"Inter", sans-serif; font-weight:600; font-size:30px; color:#fff; opacity:.9; letter-spacing:.12em; text-transform:uppercase; margin-top:6px; }}
-#notes {{ position:absolute; left:110px; width:860px; top:150px; z-index:33; display:flex; flex-direction:column; gap:16px; }}
+#notes {{ position:absolute; left:90px; width:900px; top:150px; z-index:33; display:flex; flex-direction:column; gap:16px; }}
 .note {{ visibility:hidden; opacity:0; background:#fff; border-radius:16px; padding:20px 26px; box-shadow:0 10px 26px rgba(0,0,0,.35); display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }}
 .note .rd {{ display:block; width:16px; height:16px; border-radius:50%; background:{RED}; }}
-.note .nt {{ font-family:"Inter", sans-serif; font-weight:600; font-size:24px; color:{NAVY}; line-height:1.2; }}
-.note .nb {{ flex-basis:100%; font-family:"Hind Siliguri", sans-serif; font-weight:500; font-size:30px; color:{NAVY}; line-height:1.45; }}
+.note .nt {{ font-family:"Inter", sans-serif; font-weight:600; font-size:26px; color:{NAVY}; line-height:1.2; }}
+.note .nb {{ flex-basis:100%; font-family:"Hind Siliguri", sans-serif; font-weight:500; font-size:28px; color:{NAVY}; line-height:1.45; }}
 #blob {{ z-index:26; }}
 #blob::after {{ content:""; position:absolute; left:300px; top:330px; width:580px; height:380px; border-radius:50%; background:rgba(111,168,255,.35); filter:blur(40px); }}
 #cwrap {{ position:absolute; left:242px; width:680px; top:318px; z-index:34; visibility:hidden; opacity:0; perspective:1200px; }}
@@ -242,8 +242,8 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:{BLACK}; 
 .lab {{ display:table; margin:0 auto 8px; font-style:normal; font-weight:600; font-size:24px; line-height:1; padding:9px 14px 5px; border-radius:4px; }}
 .lt {{ background:{BLUE}; color:{CREAM}; }}
 .ls {{ background:{GRAY}; color:{CREAM}; }}
-#panel {{ position:absolute; left:80px; width:920px; top:540px; z-index:50; visibility:hidden; opacity:0; background:{CREAM}; border-radius:24px;
-  box-shadow:0 12px 32px rgba(20,24,36,0.35); padding:64px 40px 64px; display:flex; flex-direction:column; align-items:center; gap:30px; text-align:center; }}
+#panel {{ position:absolute; left:80px; width:920px; top:830px; z-index:50; visibility:hidden; opacity:0; background:{CREAM}; border-radius:24px;
+  box-shadow:0 12px 32px rgba(20,24,36,0.35); padding:52px 40px 52px; display:flex; flex-direction:column; align-items:center; gap:26px; text-align:center; }}
 .ei {{ visibility:hidden; opacity:0; }}
 #e1 {{ width:720px; height:auto; display:block; }}
 .sl {{ font-family:"Inter", sans-serif; font-weight:800; font-size:40px; color:{BRAND}; line-height:1.2; }}
@@ -254,7 +254,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:{BLACK}; 
 .ph i {{ display:block; font-style:normal; font-family:"IBM Plex Mono", monospace; font-weight:500; font-size:24px; color:{GRAY}; line-height:1.2; }}
 .ph span {{ display:block; font-family:"Inter", sans-serif; font-weight:800; font-size:64px; color:{RED}; line-height:1.1; white-space:nowrap; }}
 .ico {{ flex:none; display:block; }}
-#dbg {{ position:absolute; right:20px; top:120px; z-index:99; background:rgba(0,0,0,.75); color:#0f0; font:600 34px "Hind Siliguri", monospace; padding:8px 14px 2px; border-radius:6px; }}
+#dbg {{ position:absolute; right:80px; top:8px; z-index:99; background:rgba(0,0,0,.75); color:#0f0; font:600 34px "Hind Siliguri", monospace; padding:8px 14px 2px; border-radius:6px; }}
 """
 out = f"""<!doctype html>
 <html lang="bn" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
