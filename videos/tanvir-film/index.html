@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="bn" data-resolution="portrait"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<title>Tanvir — NASIMA JAHANGIR ENTERPRISE</title><style>
+@font-face { font-family:"Hind Siliguri"; src:url(fonts/HindSiliguri-Medium.ttf) format("truetype"); font-weight:500; font-display:block; }
+@font-face { font-family:"Hind Siliguri"; src:url(fonts/HindSiliguri-SemiBold.ttf) format("truetype"); font-weight:600; font-display:block; }
+@font-face { font-family:"Hind Siliguri"; src:url(fonts/HindSiliguri-Bold.ttf) format("truetype"); font-weight:700; font-display:block; }
+@font-face { font-family:"IBM Plex Mono"; src:url(fonts/IBMPlexMono-Medium.ttf) format("truetype"); font-weight:500; font-display:block; }
+@font-face { font-family:"Inter"; src:url(fonts/inter-latin-600-normal.woff2) format("woff2"); font-weight:600; font-display:block; }
+@font-face { font-family:"Inter"; src:url(fonts/inter-latin-800-normal.woff2) format("woff2"); font-weight:800; font-display:block; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#111111; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; background:#111111; font-family:"Hind Siliguri", sans-serif; color:#fff; }
+.vid { position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 50%; }
+.fx { position:absolute; inset:0; opacity:0; pointer-events:none; }
+#dark { background:#000; z-index:25; }
+.ovl { position:absolute; inset:0; z-index:30; }
+.cx { position:absolute; width:26px; height:26px; display:block; }
+.cx svg { display:block; }
+#pbar { position:absolute; left:0; top:0; width:1080px; height:4px; }
+#bar { width:100%; height:100%; background:#FF3B1F; transform-origin:0 50%; transform:scaleX(0); }
+.tag { position:absolute; left:76px; top:76px; z-index:31; visibility:hidden; opacity:0; display:flex; align-items:stretch; }
+.tag b { display:block; background:#111111; color:#fff; font-weight:600; font-size:28px; line-height:1; padding:12px 12px 6px; }
+.tag span { display:block; background:#111111; color:#A9A9B2; font-weight:600; font-size:28px; line-height:1; padding:12px 16px 6px 4px; }
+.pill { position:absolute; left:0; width:1080px; top:200px; z-index:32; text-align:center; visibility:hidden; opacity:0; }
+.pill span { display:inline-flex; align-items:center; gap:14px; background:#141824; color:#E6DACB; font-family:"IBM Plex Mono", monospace; font-weight:500;
+  font-size:26px; line-height:1; padding:14px 24px; border-radius:40px; }
+.dot { display:block; width:14px; height:14px; border-radius:50%; background:#FF3B1F; }
+#loss { position:absolute; left:110px; width:860px; top:1150px; z-index:33; visibility:hidden; opacity:0; background:#FF3B1F; border-radius:20px;
+  padding:26px 30px 22px; text-align:center; box-shadow:0 14px 34px rgba(0,0,0,.35); }
+#lnum { font-family:"Inter", sans-serif; font-weight:800; font-size:104px; line-height:1.05; color:#fff; white-space:nowrap; font-variant-numeric:tabular-nums; }
+#lnum .tk { font-family:"Hind Siliguri", sans-serif; font-weight:700; }
+#lsub { font-family:"Inter", sans-serif; font-weight:600; font-size:30px; color:#fff; opacity:.9; letter-spacing:.12em; text-transform:uppercase; margin-top:6px; }
+#notes { position:absolute; left:110px; width:860px; top:150px; z-index:33; display:flex; flex-direction:column; gap:16px; }
+.note { visibility:hidden; opacity:0; background:#fff; border-radius:16px; padding:20px 26px; box-shadow:0 10px 26px rgba(0,0,0,.35); display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+.note .rd { display:block; width:16px; height:16px; border-radius:50%; background:#FF3B1F; }
+.note .nt { font-family:"Inter", sans-serif; font-weight:600; font-size:24px; color:#141824; line-height:1.2; }
+.note .nb { flex-basis:100%; font-family:"Hind Siliguri", sans-serif; font-weight:500; font-size:30px; color:#141824; line-height:1.45; }
+#blob { z-index:26; }
+#blob::after { content:""; position:absolute; left:300px; top:330px; width:580px; height:380px; border-radius:50%; background:rgba(111,168,255,.35); filter:blur(40px); }
+#cwrap { position:absolute; left:242px; width:680px; top:318px; z-index:34; visibility:hidden; opacity:0; perspective:1200px; }
+#cflt { transform:rotate(0deg); }
+#card { --g:0.3; position:relative; width:680px; height:389px; border-radius:22px; overflow:hidden; 
+  box-shadow:0 18px 40px rgba(10,20,60,0.45), 0 0 44px rgba(143,184,255,var(--g)); }
+#card img { display:block; width:680px; height:389px; }
+#cedge { position:absolute; inset:0; border-radius:22px; box-shadow:inset 0 0 0 2px rgba(255,255,255,.25); }
+#shine { position:absolute; top:-40%; left:0; width:30%; height:180%; background:rgba(255,255,255,.18); transform:skewX(-22deg); }
+#occ { position:absolute; left:0; width:1080px; top:790px; z-index:34; visibility:hidden; opacity:0; text-align:center; overflow:hidden; padding:6px 0 14px; }
+#occi { font-family:"Inter", sans-serif; font-weight:800; font-size:54px; line-height:1.15; color:#E6DACB; text-shadow:0 3px 14px rgba(0,0,0,.6); }
+.chip { position:absolute; left:0; width:1080px; top:220px; z-index:33; text-align:center; visibility:hidden; opacity:0; }
+.chip span, #gpan span { display:inline-flex; align-items:center; gap:14px; background:#1F9D57; border-radius:44px; padding:16px 30px; box-shadow:0 10px 26px rgba(0,0,0,.3); }
+.chip em, #gpan em { font-style:normal; font-family:"Inter", sans-serif; font-weight:800; font-size:30px; color:#fff; line-height:1; }
+#gpan { position:absolute; left:0; width:1080px; top:240px; z-index:33; text-align:center; visibility:hidden; opacity:0; }
+#gpan span { border-radius:18px; padding:24px 34px; }
+#gpan em { font-size:36px; }
+.sub { position:absolute; left:80px; width:920px; bottom:320px; z-index:40; text-align:center; visibility:hidden; opacity:0; }
+.sb { display:inline-block; max-width:920px; background:#111111; border-radius:6px; padding:12px 22px 8px 26px; box-shadow:inset 4px 0 0 #FF3B1F;
+  font-weight:600; font-size:46px; line-height:1.5; color:#fff; text-wrap:balance; }
+.sub.split { bottom:770px; }
+.pico { display:inline-block; vertical-align:-5px; margin-right:12px; }
+.lab { display:table; margin:0 auto 8px; font-style:normal; font-weight:600; font-size:24px; line-height:1; padding:9px 14px 5px; border-radius:4px; }
+.lt { background:#2B36F5; color:#E6DACB; }
+.ls { background:#6E6E78; color:#E6DACB; }
+#panel { position:absolute; left:80px; width:920px; top:540px; z-index:50; visibility:hidden; opacity:0; background:#E6DACB; border-radius:24px;
+  box-shadow:0 12px 32px rgba(20,24,36,0.35); padding:64px 40px 64px; display:flex; flex-direction:column; align-items:center; gap:30px; text-align:center; }
+.ei { visibility:hidden; opacity:0; }
+#e1 { width:720px; height:auto; display:block; }
+.sl { font-family:"Inter", sans-serif; font-weight:800; font-size:40px; color:#2B3F9E; line-height:1.2; }
+.tr { font-weight:700; font-size:48px; color:#141824; line-height:1.4; }
+.rl { height:2px; background:#FF3B1F; width:0; }
+.ad { display:flex; align-items:center; justify-content:center; gap:12px; font-family:"Inter", sans-serif; font-weight:600; font-size:30px; color:#6E6E78; line-height:1.3; }
+.ph { display:flex; align-items:center; justify-content:center; gap:18px; text-align:left; }
+.ph i { display:block; font-style:normal; font-family:"IBM Plex Mono", monospace; font-weight:500; font-size:24px; color:#6E6E78; line-height:1.2; }
+.ph span { display:block; font-family:"Inter", sans-serif; font-weight:800; font-size:64px; color:#FF3B1F; line-height:1.1; white-space:nowrap; }
+.ico { flex:none; display:block; }
+#dbg { position:absolute; right:20px; top:120px; z-index:99; background:rgba(0,0,0,.75); color:#0f0; font:600 34px "Hind Siliguri", monospace; padding:8px 14px 2px; border-radius:6px; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="111.254" data-width="1080" data-height="1920">
+<video id="vs01" class="clip vid" src="build/fit/s01.mp4" muted playsinline data-start="0.000" data-duration="4.850" data-media-start="0.500" data-track-index="0" style="z-index:1"></video>
+<video id="vs02" class="clip vid" src="build/fit/s02.mp4" muted playsinline data-start="3.850" data-duration="4.299" data-media-start="0.000" data-track-index="1" style="z-index:2"></video>
+<video id="vs03" class="clip vid" src="build/fit/s03.mp4" muted playsinline data-start="7.149" data-duration="7.779" data-media-start="0.000" data-track-index="2" style="z-index:3"></video>
+<video id="vcall_a" class="clip vid" src="build/fit/call_a.mp4" muted playsinline data-start="13.928" data-duration="2.200" data-media-start="0.000" data-track-index="3" style="z-index:4"></video>
+<video id="vcall_b1" class="clip vid" src="build/fit/call_b1.mp4" muted playsinline data-start="15.128" data-duration="2.587" data-media-start="0.000" data-track-index="4" style="z-index:5"></video>
+<video id="vcall_b2" class="clip vid" src="build/fit/call_b2.mp4" muted playsinline data-start="16.715" data-duration="2.216" data-media-start="0.000" data-track-index="5" style="z-index:6"></video>
+<video id="vcall_b3" class="clip vid" src="build/fit/call_b3.mp4" muted playsinline data-start="17.931" data-duration="5.074" data-media-start="0.000" data-track-index="6" style="z-index:7"></video>
+<video id="vcall_b4" class="clip vid" src="build/fit/call_b4.mp4" muted playsinline data-start="22.005" data-duration="1.867" data-media-start="0.000" data-track-index="7" style="z-index:8"></video>
+<video id="vcall_b5" class="clip vid" src="build/fit/call_b5.mp4" muted playsinline data-start="22.872" data-duration="3.808" data-media-start="0.000" data-track-index="8" style="z-index:9"></video>
+<video id="vcall_c" class="clip vid" src="build/fit/call_c.mp4" muted playsinline data-start="25.680" data-duration="4.800" data-media-start="0.000" data-track-index="9" style="z-index:10"></video>
+<video id="vcall_d" class="clip vid" src="build/fit/call_d.mp4" muted playsinline data-start="29.480" data-duration="8.135" data-media-start="0.000" data-track-index="10" style="z-index:11"></video>
+<video id="vs05" class="clip vid" src="build/fit/s05.mp4" muted playsinline data-start="36.615" data-duration="8.950" data-media-start="0.000" data-track-index="11" style="z-index:12"></video>
+<video id="vs06" class="clip vid" src="build/fit/s06.mp4" muted playsinline data-start="44.565" data-duration="6.920" data-media-start="0.000" data-track-index="12" style="z-index:13"></video>
+<video id="vs07" class="clip vid" src="build/fit/s07.mp4" muted playsinline data-start="50.485" data-duration="7.166" data-media-start="0.000" data-track-index="13" style="z-index:14"></video>
+<video id="vs08" class="clip vid" src="build/fit/s08.mp4" muted playsinline data-start="56.651" data-duration="7.643" data-media-start="0.000" data-track-index="14" style="z-index:15"></video>
+<video id="vs09" class="clip vid" src="build/fit/s09.mp4" muted playsinline data-start="63.294" data-duration="4.828" data-media-start="0.000" data-track-index="15" style="z-index:16"></video>
+<video id="vs11" class="clip vid" src="build/fit/s11.mp4" muted playsinline data-start="67.122" data-duration="5.170" data-media-start="0.000" data-track-index="16" style="z-index:17"></video>
+<video id="vs10" class="clip vid" src="build/fit/s10.mp4" muted playsinline data-start="71.292" data-duration="8.020" data-media-start="0.000" data-track-index="17" style="z-index:18"></video>
+<video id="vs12" class="clip vid" src="build/fit/s12.mp4" muted playsinline data-start="78.312" data-duration="5.800" data-media-start="0.000" data-track-index="18" style="z-index:19"></video>
+<video id="vs13" class="clip vid" src="build/fit/s13.mp4" muted playsinline data-start="83.112" data-duration="9.373" data-media-start="0.000" data-track-index="19" style="z-index:20"></video>
+<video id="vs14" class="clip vid" src="build/fit/s14.mp4" muted playsinline data-start="91.485" data-duration="5.390" data-media-start="0.000" data-track-index="20" style="z-index:21"></video>
+<video id="vs15" class="clip vid" src="build/fit/s15.mp4" muted playsinline data-start="95.875" data-duration="4.748" data-media-start="0.000" data-track-index="21" style="z-index:22"></video>
+<video id="vs16" class="clip vid" src="build/fit/s16.mp4" muted playsinline data-start="99.623" data-duration="11.631" data-media-start="0.000" data-track-index="22" style="z-index:23"></video>
+<div id="dark" class="fx"></div>
+<div id="ov" class="ovl"><i class="cx" style="left:36px;top:36px"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#E6DACB" stroke-opacity=".75" stroke-width="2"/><path d="M13 0v26M0 13h26" stroke="#E6DACB" stroke-opacity=".75" stroke-width="2"/></svg></i><i class="cx" style="right:36px;top:36px"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#E6DACB" stroke-opacity=".75" stroke-width="2"/><path d="M13 0v26M0 13h26" stroke="#E6DACB" stroke-opacity=".75" stroke-width="2"/></svg></i><i class="cx" style="left:36px;bottom:36px"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#E6DACB" stroke-opacity=".75" stroke-width="2"/><path d="M13 0v26M0 13h26" stroke="#E6DACB" stroke-opacity=".75" stroke-width="2"/></svg></i><i class="cx" style="right:36px;bottom:36px"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="7" fill="none" stroke="#E6DACB" stroke-opacity=".75" stroke-width="2"/><path d="M13 0v26M0 13h26" stroke="#E6DACB" stroke-opacity=".75" stroke-width="2"/></svg></i><div id="pbar"><div id="bar"></div></div></div>
+<div class="tag" id="tag0"><b>০১</b><span>সংকট</span></div>
+<div class="tag" id="tag1"><b>০২</b><span>চাপ</span></div>
+<div class="tag" id="tag2"><b>০৩</b><span>ভরসা</span></div>
+<div class="tag" id="tag3"><b>০৪</b><span>সমাধান</span></div>
+<div class="tag" id="tag4"><b>০৫</b><span>স্বস্তি</span></div>
+<div class="pill" id="pill1"><span>6:30 PM • Tanvir's Desk</span></div>
+<div class="pill" id="pill2"><span><i class="dot" id="bdot"></i>Ship's Grab Leaking Mustard Seed</span></div>
+<div id="loss"><div id="lnum"><span class="tk">৳</span> <span id="lval">0</span></div><div id="lsub">Loss Risk</div></div>
+<div id="notes"><div class="note" id="n1"><b class="rd"></b><span class="nt">CEO Sir · Calling…</span></div><div class="note" id="n2"><b class="rd"></b><span class="nt">Boss · Calling…</span></div><div class="note" id="n3"><span class="nt">Family</span><span class="nb">আজকে আমাদের একসাথে অনুষ্ঠানে যাওয়ার কথা, কখন আসছো?</span></div></div>
+<div id="blob" class="fx"></div>
+<div id="cwrap"><div id="cflt"><div id="card"><img src="brand/business_card_clean.png" alt="NASIMA JAHANGIR ENTERPRISE card" /><div id="cedge"></div><div id="shine"></div></div></div></div>
+<div id="occ"><div id="occi">One Call Changes Everything.</div></div>
+<div class="chip" id="chip0"><span><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#1F9D57" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Zero Leakage</em></span></div>
+<div class="chip" id="chip1"><span><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#1F9D57" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em>On-Deck Supervision</em></span></div>
+<div class="chip" id="chip2"><span><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#1F9D57" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em>24/7 Ready Technical Team</em></span></div>
+<div id="gpan"><span><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#fff"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#1F9D57" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg><em>Zero Leakage • 100% Cargo Safe</em></span></div>
+<div class="sub" id="sub0"><span class="sb">অফিসের সবাই যখন দিন শেষে বাড়ি ফেরে।</span></div>
+<div class="sub" id="sub1"><span class="sb">তানভীরের আসল লড়াই শুরু হয় ঠিক তখনই।</span></div>
+<div class="sub" id="sub2"><span class="sb">চট্টগ্রাম আউটার অ্যাঙ্কোরেজে জাহাজের নিজস্ব</span></div>
+<div class="sub" id="sub3"><span class="sb">গ্র্যাব দিয়ে প্রচুর পরিমাণে সরিষা</span></div>
+<div class="sub" id="sub4"><span class="sb">লিক হয়ে সাগরে পড়ে যাচ্ছে।</span></div>
+<div class="sub" id="sub5"><i class="lab lt">তানভীর</i><span class="sb">ভাই...</span></div>
+<div class="sub split" id="sub6"><i class="lab lt">তানভীর</i><span class="sb">শুনুন।</span></div>
+<div class="sub split" id="sub7"><i class="lab lt">তানভীর</i><span class="sb">জাহাজের গ্র্যাবে তো প্রচুর সরিষা লিক করছে।</span></div>
+<div class="sub" id="sub8"><i class="lab lt">তানভীর</i><span class="sb">আপনাদের গ্র্যাব দেওয়া যাবে?</span></div>
+<div class="sub" id="sub9"><i class="lab ls">সাপ্লায়ার</i><span class="sb"><svg class="pico" width="36" height="36" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></svg>ভাই, সরিষা তো খুব মিহি দানা।</span></div>
+<div class="sub" id="sub10"><i class="lab ls">সাপ্লায়ার</i><span class="sb"><svg class="pico" width="36" height="36" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></svg>আমাদের গ্র্যাবে ও কিছুটা লিক হবে,</span></div>
+<div class="sub" id="sub11"><i class="lab ls">সাপ্লায়ার</i><span class="sb"><svg class="pico" width="36" height="36" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#fff"/></svg>ধরেন প্রতি গ্র্যাবে পাঁচ-দশ কেজির মতো।</span></div>
+<div class="sub" id="sub12"><span class="sb">তানভীরের মাথায় মুহূর্তে হিসাব ঘুরে যায়।</span></div>
+<div class="sub" id="sub13"><span class="sb">প্রতি গ্র্যাবে দশ কেজি মানে প্রায়</span></div>
+<div class="sub" id="sub14"><span class="sb">পাঁচ লাখ টাকার সরিষা লস।</span></div>
+<div class="sub" id="sub15"><span class="sb">একদিকে অফিসের সিইও ও বসের</span></div>
+<div class="sub" id="sub16"><span class="sb">একের পর এক কল,</span></div>
+<div class="sub" id="sub17"><span class="sb">অন্যদিকে আজকে পরিবারের সাথে</span></div>
+<div class="sub" id="sub18"><span class="sb">একটি অনুষ্ঠানে যাওয়ার কথা,</span></div>
+<div class="sub" id="sub19"><span class="sb">সব মিলিয়ে চরম দুশ্চিন্তায়</span></div>
+<div class="sub" id="sub20"><span class="sb">দিশেহারা হয়ে পড়েন তানভীর।</span></div>
+<div class="sub" id="sub21"><span class="sb">ঠিক সেই মুহূর্তেই তানভীরের</span></div>
+<div class="sub" id="sub22"><span class="sb">মনে পড়ে একটি নির্ভরযোগ্য নাম।</span></div>
+<div class="sub" id="sub23"><span class="sb">নাসিমা জাহাঙ্গীর এন্টারপ্রাইজ।</span></div>
+<div class="sub" id="sub24"><span class="sb">এক মুহূর্ত দেরি না করে</span></div>
+<div class="sub" id="sub25"><span class="sb">তিনি সাথে সাথে কল দেন।</span></div>
+<div class="sub" id="sub26"><span class="sb">চট্টগ্রাম আউটার অ্যাঙ্কোরেজে আমাদের</span></div>
+<div class="sub" id="sub27"><span class="sb">অটো রিমোট-কন্ট্রোল গ্র্যাব নিশ্চিত করে</span></div>
+<div class="sub" id="sub28"><span class="sb">শতভাগ জিরো লিকেজ।</span></div>
+<div class="sub" id="sub29"><span class="sb">সরিষার মতো সূক্ষ্ম দানাদার পণ্যের</span></div>
+<div class="sub" id="sub30"><span class="sb">একটি দানাও সাগরে ঝরে না।</span></div>
+<div class="sub" id="sub31"><span class="sb">জাহাজের ডেকে দাঁড়িয়ে আমাদের গ্র্যাব</span></div>
+<div class="sub" id="sub32"><span class="sb">সুপারভাইজার সরাসরি কাজ তদারকি করেন।</span></div>
+<div class="sub" id="sub33"><span class="sb">আর যেকোনো সমস্যা হলে সাথে সাথে</span></div>
+<div class="sub" id="sub34"><span class="sb">রওনা হতে ওয়ার্কশপে টুলস নিয়ে চব্বিশ ঘণ্টা</span></div>
+<div class="sub" id="sub35"><span class="sb">প্রস্তুত থাকে আমাদের টেকনিক্যাল টিম।</span></div>
+<div class="sub" id="sub36"><span class="sb">তাই তানভীরের মতো কর্পোরেট</span></div>
+<div class="sub" id="sub37"><span class="sb">প্রফেশনালরা অফিসে রাখে নিজের সুনাম।</span></div>
+<div class="sub" id="sub38"><span class="sb">আর সময়মতো যোগ দিতে পারেন প্রিয়জনদের আয়োজনে।</span></div>
+<div id="panel"><img id="e1" class="ei" src="brand/logo_trim.png" alt="NASIMA JAHANGIR ENTERPRISE logo" /><div id="e2" class="ei sl">Zero Leakage <b style="color:#FF3B1F">·</b> On Time <b style="color:#FF3B1F">·</b> Any Time</div><div id="e3" class="ei tr">আমরা মানুষের ভরসার জায়গা</div><div id="e4" class="ei rl"></div><div id="e5" class="ei ad"><svg class="ico" width="28" height="34" viewBox="0 0 30 36"><path d="M15 34s11-11.2 11-19.5C26 8.1 21.1 3 15 3S4 8.1 4 14.5C4 22.8 15 34 15 34z" fill="none" stroke="#6E6E78" stroke-width="2.8"/><circle cx="15" cy="14.5" r="4.2" fill="none" stroke="#6E6E78" stroke-width="2.8"/></svg><span>109, National House, Agrabad, Chattogram</span></div><div id="e6" class="ei ph"><svg class="ico" width="56" height="56" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#FF3B1F"/></svg><div><i>Hotline</i><span>+880 1834-507951</span></div></div></div>
+<audio id="mix" src="build/mix.wav" data-start="0" data-duration="111.254" data-track-index="40"></audio>
+</div>
+<script src="media/gsap.min.js"></script>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#vs02", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 4.250);
+tl.fromTo("#vs03", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 7.549);
+tl.fromTo("#vcall_a", {opacity:0}, {opacity:1, duration:0.133, ease:"none", immediateRender:false}, 14.361);
+tl.set("#vcall_b1", {opacity:0}, 15.128); tl.set("#vcall_b1", {opacity:1}, 15.628);
+tl.fromTo("#vcall_b1", {scale:1.0}, {scale:1.0096, duration:1.587, ease:"none", immediateRender:false}, 15.628);
+tl.set("#vcall_b2", {opacity:0}, 16.715); tl.set("#vcall_b2", {opacity:1}, 17.215);
+tl.fromTo("#vcall_b2", {scale:1.0096}, {scale:1.0169, duration:1.216, ease:"none", immediateRender:false}, 17.215);
+tl.set("#vcall_b3", {opacity:0}, 17.931); tl.set("#vcall_b3", {opacity:1}, 18.431);
+tl.set("#vcall_b4", {opacity:0}, 22.005); tl.set("#vcall_b4", {opacity:1}, 22.505);
+tl.fromTo("#vcall_b4", {scale:1.0415}, {scale:1.0467, duration:0.867, ease:"none", immediateRender:false}, 22.505);
+tl.set("#vcall_b5", {opacity:0}, 22.872); tl.set("#vcall_b5", {opacity:1}, 23.372);
+tl.fromTo("#vcall_b5", {scale:1.0467}, {scale:1.0636, duration:2.808, ease:"none", immediateRender:false}, 23.372);
+tl.set("#vcall_c", {opacity:0}, 25.680); tl.set("#vcall_c", {opacity:1}, 26.180);
+tl.fromTo("#vcall_c", {scale:1.0}, {scale:1.05, duration:3.800, ease:"none", immediateRender:false}, 26.180);
+tl.set("#vcall_d", {opacity:0}, 29.480); tl.set("#vcall_d", {opacity:1}, 29.980);
+tl.fromTo("#vs05", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 37.015);
+tl.fromTo("#vs06", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 44.965);
+tl.fromTo("#vs07", {opacity:0}, {opacity:1, duration:0.133, ease:"none", immediateRender:false}, 50.918);
+tl.set("#vs08", {opacity:0}, 56.651); tl.set("#vs08", {opacity:1}, 57.151);
+tl.fromTo("#vs09", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 63.694);
+tl.fromTo("#vs11", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 67.522);
+tl.fromTo("#vs11", {scale:1.0}, {scale:1.05, duration:4.170, ease:"none", immediateRender:false}, 67.622);
+tl.fromTo("#vs10", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 71.692);
+tl.fromTo("#vs12", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 78.712);
+tl.fromTo("#vs13", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 83.512);
+tl.fromTo("#vs14", {opacity:0}, {opacity:1, duration:0.400, ease:"none", immediateRender:false}, 91.785);
+tl.fromTo("#vs15", {opacity:0}, {opacity:1, duration:0.200, ease:"none", immediateRender:false}, 96.275);
+tl.fromTo("#vs16", {opacity:0}, {opacity:1, duration:0.467, ease:"none", immediateRender:false}, 99.890);
+tl.fromTo("#dark", {opacity:0}, {opacity:0.3, duration:0.5, ease:"sine.out", immediateRender:false}, 55.638);
+tl.set("#dark", {opacity:0}, 57.151);
+tl.fromTo("#bar", {scaleX:0}, {scaleX:1, duration:105.254, ease:"none", immediateRender:false}, 0);
+tl.set("#ov", {autoAlpha:0}, 100.123);
+tl.fromTo("#tag0", {autoAlpha:1, clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.200, ease:"power2.out", immediateRender:false}, 0.100);
+tl.set("#tag0", {autoAlpha:0}, 14.428);
+tl.fromTo("#tag1", {autoAlpha:1, clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.200, ease:"power2.out", immediateRender:false}, 14.528);
+tl.set("#tag1", {autoAlpha:0}, 57.151);
+tl.fromTo("#tag2", {autoAlpha:1, clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.200, ease:"power2.out", immediateRender:false}, 57.251);
+tl.set("#tag2", {autoAlpha:0}, 67.622);
+tl.fromTo("#tag3", {autoAlpha:1, clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.200, ease:"power2.out", immediateRender:false}, 67.722);
+tl.set("#tag3", {autoAlpha:0}, 91.985);
+tl.fromTo("#tag4", {autoAlpha:1, clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.200, ease:"power2.out", immediateRender:false}, 92.085);
+tl.set("#tag4", {autoAlpha:0}, 100.123);
+tl.fromTo("#pill1", {autoAlpha:0, y:-12}, {autoAlpha:1, y:0, duration:0.25, ease:"power2.out", immediateRender:false}, 0.300);
+tl.set("#pill1", {autoAlpha:0}, 4.350);
+tl.fromTo("#pill2", {autoAlpha:0, y:-12}, {autoAlpha:1, y:0, duration:0.25, ease:"power2.out", immediateRender:false}, 4.550);
+tl.set("#pill2", {autoAlpha:0}, 14.428);
+tl.set("#bdot", {opacity:1}, 4.550);
+tl.set("#bdot", {opacity:0.15}, 4.950);
+tl.set("#bdot", {opacity:1}, 5.350);
+tl.set("#bdot", {opacity:0.15}, 5.750);
+tl.set("#bdot", {opacity:1}, 6.150);
+tl.set("#bdot", {opacity:0.15}, 6.550);
+tl.set("#bdot", {opacity:1}, 6.950);
+tl.set("#bdot", {opacity:0.15}, 7.350);
+tl.set("#bdot", {opacity:1}, 7.750);
+tl.set("#bdot", {opacity:0.15}, 8.150);
+tl.set("#bdot", {opacity:1}, 8.550);
+tl.set("#bdot", {opacity:0.15}, 8.950);
+tl.set("#bdot", {opacity:1}, 9.350);
+tl.set("#bdot", {opacity:0.15}, 9.750);
+tl.set("#bdot", {opacity:1}, 10.150);
+tl.set("#bdot", {opacity:0.15}, 10.550);
+tl.set("#bdot", {opacity:1}, 10.950);
+tl.set("#bdot", {opacity:0.15}, 11.350);
+tl.set("#bdot", {opacity:1}, 11.750);
+tl.set("#bdot", {opacity:0.15}, 12.150);
+tl.set("#bdot", {opacity:1}, 12.550);
+tl.set("#bdot", {opacity:0.15}, 12.950);
+tl.set("#bdot", {opacity:1}, 13.350);
+tl.set("#bdot", {opacity:0.15}, 13.750);
+tl.set("#bdot", {opacity:1}, 14.150);
+tl.fromTo("#loss", {autoAlpha:0, scale:0.85}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.6)", immediateRender:false}, 41.665);
+function inr(n){ const s = String(n); if (s.length <= 3) return s; const l = s.slice(-3); let r = s.slice(0, -3); const p = []; while (r.length > 2) { p.unshift(r.slice(-2)); r = r.slice(0, -2); } if (r) p.unshift(r); return p.join(",") + "," + l; }
+const lc = {v:0}; tl.fromTo(lc, {v:0}, {v:500000, duration:0.9, ease:"power3.out", immediateRender:false, onUpdate:() => { document.getElementById("lval").textContent = inr(Math.round(lc.v / 1000) * 1000); } }, 41.932);
+tl.fromTo("#lnum", {scale:1}, {scale:1.07, duration:0.1, yoyo:true, repeat:1, ease:"power2.out", immediateRender:false}, 42.832);
+tl.set("#loss", {autoAlpha:0}, 45.065);
+tl.fromTo("#n1", {autoAlpha:0, y:-140}, {autoAlpha:1, y:0, duration:0.35, ease:"back.out(1.4)", immediateRender:false}, 45.415);
+tl.fromTo("#n2", {autoAlpha:0, y:-140}, {autoAlpha:1, y:0, duration:0.35, ease:"back.out(1.4)", immediateRender:false}, 45.915);
+tl.fromTo("#n3", {autoAlpha:0, y:-140}, {autoAlpha:1, y:0, duration:0.35, ease:"back.out(1.4)", immediateRender:false}, 46.415);
+tl.set("#notes .note", {autoAlpha:0}, 50.985);
+tl.fromTo("#blob", {opacity:0}, {opacity:1, duration:0.4, ease:"sine.out", immediateRender:false}, 57.151);
+tl.to("#blob", {opacity:0, duration:0.3, ease:"sine.in"}, 61.151);
+tl.set("#cwrap", {autoAlpha:1}, 61.151);
+tl.fromTo("#card", {scale:0.6, rotationY:70, rotation:-13}, {scale:1, rotationY:0, rotation:-13, duration:0.467, ease:"expo.out", immediateRender:false}, 61.151);
+tl.fromTo("#card", {"--g":0.30}, {"--g":0.45, duration:1.0, ease:"sine.inOut", yoyo:true, repeat:2, immediateRender:false}, 61.618);
+tl.fromTo("#cflt", {y:-6, rotation:-1}, {y:6, rotation:1, duration:1.5, ease:"sine.inOut", yoyo:true, repeat:2, immediateRender:false}, 61.151);
+tl.fromTo("#shine", {xPercent:-160}, {xPercent:260, duration:0.8, ease:"power2.inOut", immediateRender:false}, 61.768);
+tl.set("#cwrap", {autoAlpha:0}, 63.794);
+tl.set("#occ", {autoAlpha:1}, 61.651);
+tl.fromTo("#occi", {yPercent:110}, {yPercent:0, duration:0.333, ease:"power3.out", immediateRender:false}, 61.651);
+tl.set("#occ", {autoAlpha:0}, 63.794);
+tl.fromTo("#chip0", {autoAlpha:0, scale:0.8}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.7)", immediateRender:false}, 73.159);
+tl.set("#chip0", {autoAlpha:0}, 78.812);
+tl.fromTo("#chip1", {autoAlpha:0, scale:0.8}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.7)", immediateRender:false}, 79.212);
+tl.set("#chip1", {autoAlpha:0}, 83.612);
+tl.fromTo("#chip2", {autoAlpha:0, scale:0.8}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.7)", immediateRender:false}, 84.012);
+tl.set("#chip2", {autoAlpha:0}, 91.985);
+tl.fromTo("#gpan", {autoAlpha:0, scale:0.85}, {autoAlpha:1, scale:1, duration:0.267, ease:"back.out(1.6)", immediateRender:false}, 92.485);
+tl.set("#gpan", {autoAlpha:0}, 96.375);
+tl.fromTo("#sub0", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 0.460);
+tl.set("#sub0", {autoAlpha:0}, 3.590);
+tl.fromTo("#sub1", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 4.417);
+tl.set("#sub1", {autoAlpha:0}, 7.597);
+tl.fromTo("#sub2", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 7.716);
+tl.set("#sub2", {autoAlpha:0}, 10.166);
+tl.fromTo("#sub3", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 10.166);
+tl.set("#sub3", {autoAlpha:0}, 12.506);
+tl.fromTo("#sub4", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 12.506);
+tl.set("#sub4", {autoAlpha:0}, 14.428);
+tl.fromTo("#sub5", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 15.739);
+tl.set("#sub5", {autoAlpha:0}, 18.431);
+tl.fromTo("#sub6", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 18.431);
+tl.set("#sub6", {autoAlpha:0}, 19.391);
+tl.fromTo("#sub7", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 19.515);
+tl.set("#sub7", {autoAlpha:0}, 22.505);
+tl.fromTo("#sub8", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 23.372);
+tl.set("#sub8", {autoAlpha:0}, 25.752);
+tl.fromTo("#sub9", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 26.221);
+tl.set("#sub9", {autoAlpha:0}, 29.980);
+tl.fromTo("#sub10", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 30.201);
+tl.set("#sub10", {autoAlpha:0}, 32.551);
+tl.fromTo("#sub11", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 32.551);
+tl.set("#sub11", {autoAlpha:0}, 36.761);
+tl.fromTo("#sub12", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 37.182);
+tl.set("#sub12", {autoAlpha:0}, 40.212);
+tl.fromTo("#sub13", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 40.212);
+tl.set("#sub13", {autoAlpha:0}, 42.832);
+tl.fromTo("#sub14", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 42.832);
+tl.set("#sub14", {autoAlpha:0}, 45.065);
+tl.fromTo("#sub15", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 45.132);
+tl.set("#sub15", {autoAlpha:0}, 47.152);
+tl.fromTo("#sub16", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 47.152);
+tl.set("#sub16", {autoAlpha:0}, 48.072);
+tl.fromTo("#sub17", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 48.072);
+tl.set("#sub17", {autoAlpha:0}, 49.752);
+tl.fromTo("#sub18", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 49.752);
+tl.set("#sub18", {autoAlpha:0}, 50.985);
+tl.fromTo("#sub19", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 51.052);
+tl.set("#sub19", {autoAlpha:0}, 53.420);
+tl.fromTo("#sub20", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 53.420);
+tl.set("#sub20", {autoAlpha:0}, 55.638);
+tl.fromTo("#sub21", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 57.218);
+tl.set("#sub21", {autoAlpha:0}, 59.148);
+tl.fromTo("#sub22", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 59.148);
+tl.set("#sub22", {autoAlpha:0}, 61.578);
+tl.fromTo("#sub23", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 61.657);
+tl.set("#sub23", {autoAlpha:0}, 63.794);
+tl.fromTo("#sub24", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 63.861);
+tl.set("#sub24", {autoAlpha:0}, 65.251);
+tl.fromTo("#sub25", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 65.251);
+tl.set("#sub25", {autoAlpha:0}, 67.251);
+tl.fromTo("#sub26", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 67.689);
+tl.set("#sub26", {autoAlpha:0}, 69.699);
+tl.fromTo("#sub27", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 69.699);
+tl.set("#sub27", {autoAlpha:0}, 71.792);
+tl.fromTo("#sub28", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 71.859);
+tl.set("#sub28", {autoAlpha:0}, 74.139);
+tl.fromTo("#sub29", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 74.139);
+tl.set("#sub29", {autoAlpha:0}, 76.479);
+tl.fromTo("#sub30", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 76.479);
+tl.set("#sub30", {autoAlpha:0}, 78.812);
+tl.fromTo("#sub31", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 78.879);
+tl.set("#sub31", {autoAlpha:0}, 80.979);
+tl.fromTo("#sub32", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 80.979);
+tl.set("#sub32", {autoAlpha:0}, 83.612);
+tl.fromTo("#sub33", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 83.679);
+tl.set("#sub33", {autoAlpha:0}, 85.899);
+tl.fromTo("#sub34", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 85.899);
+tl.set("#sub34", {autoAlpha:0}, 89.079);
+tl.fromTo("#sub35", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 89.079);
+tl.set("#sub35", {autoAlpha:0}, 91.529);
+tl.fromTo("#sub36", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 92.052);
+tl.set("#sub36", {autoAlpha:0}, 93.662);
+tl.fromTo("#sub37", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 93.662);
+tl.set("#sub37", {autoAlpha:0}, 96.375);
+tl.fromTo("#sub38", {autoAlpha:0, y:8}, {autoAlpha:1, y:0, duration:0.12, ease:"power2.out", immediateRender:false}, 96.442);
+tl.set("#sub38", {autoAlpha:0}, 99.912);
+tl.fromTo("#vs16", {filter:"blur(0px) brightness(1)"}, {filter:"blur(4px) brightness(0.85)", duration:0.4, ease:"power2.out", immediateRender:false}, 100.123);
+tl.fromTo("#panel", {autoAlpha:0, y:1100}, {autoAlpha:1, y:0, duration:0.400, ease:"expo.out", immediateRender:false}, 100.323);
+tl.fromTo("#e1", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 100.823);
+tl.fromTo("#e2", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 101.173);
+tl.fromTo("#e3", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 101.523);
+tl.fromTo("#e4", {autoAlpha:1, width:0}, {width:480, duration:0.4, ease:"power2.out", immediateRender:false}, 101.873);
+tl.fromTo("#e5", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 102.223);
+tl.fromTo("#e6", {autoAlpha:0, clipPath:"inset(100% 0 0 0)", y:24}, {autoAlpha:1, clipPath:"inset(0% 0 0 0)", y:0, duration:0.35, ease:"power3.out", immediateRender:false}, 102.573);
+tl.set({}, {}, 111.254);
+window.__timelines["main"] = tl;
+</script>
+</body></html>

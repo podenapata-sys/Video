@@ -1,0 +1,10 @@
+assets/raw/
+scenes/
+build/*
+!build/sync-report.md
+!build/sync-preview-540.mp4
+sfx/
+.hyperframes/
+out/master/
+out/.*hf-transaction*/
+out/work-*/
