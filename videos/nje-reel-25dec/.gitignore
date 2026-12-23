@@ -1,0 +1,10 @@
+assets/raw/
+audio/raw/
+.hyperframes/
+out/master/
+out/.*hf-transaction*/
+out/work-*/
+build/
+audio/raw_hope.mp3
+out/stills/
+assets/raw/vo.wav
