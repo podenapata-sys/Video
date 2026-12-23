@@ -11,11 +11,11 @@ HALF = DIS / 2
 
 # (id, file, cut_in, cut_out, motion, label, big line)
 SCENES = [
-    ("p01", "p01.jpg", 0.00, 2.85, "push", "SINCE 2008", "Every ship we unload is a promise kept."),
+    ("p01", "p01.jpg", 0.00, 2.85, "push", "SINCE 2008", None),
     ("p02", "p02.jpg", 2.85, 7.45, "pan_lr", "800+ SHIPS", None),
     ("p03", "p03.jpg", 7.45, 9.60, "push", "24/7 TECHNICAL TEAM", None),
     ("p04", "p04.jpg", 9.60, 12.20, "pan_rl", "14 AUTO REMOTE CONTROL GRABS", None),
-    ("p05", "p05.jpg", 12.20, 16.00, "pan_lr", "TECHNICIAN INCLUDED", "At no extra cost"),
+    ("p05", "p05.jpg", 12.20, 16.00, "pan_lr", "TECHNICIAN INCLUDED", None),
     ("p06", "p06.jpg", 16.00, 20.50, "push", "BUY · RENT · SERVICE", None),
 ]
 CAPS = [
@@ -47,19 +47,22 @@ for i, (pid, fn, a, b, motion, label, line) in enumerate(SCENES):
     photos.append(
         f'<div id="{pid}" class="clip ph" data-start="{f(start)}" data-duration="{f(dur)}" data-track-index="{i}" style="z-index:{i+1}">'
         f'<img id="{pid}i" src="assets/raw/{fn}" width="{iw}" height="{ih}" style="left:{left}px;top:{top}px" alt="" />'
-        f'<div class="grad"></div></div>')
+        + (f'<img id="{pid}b" src="assets/raw/{fn}" width="{iw}" height="{ih}" style="left:{left}px;top:{top}px;filter:blur(6px);'
+           f'clip-path:inset({696/h0*100:.2f}% {(1-512/w0)*100:.2f}% {(1-738/h0)*100:.2f}% {440/w0*100:.2f}% round 6px)" alt="" />' if pid == "p02" else '')
+        + f'<div class="grad"></div></div>')
     # dissolve in
     if i > 0:
         tl.append(f'tl.fromTo("#{pid}", {{opacity:0}}, {{opacity:1, duration:{DIS}, ease:"none", immediateRender:false}}, {f(a - HALF)});')
     else:
         tl.append(f'tl.set("#{pid}", {{opacity:1}}, 0);')
+    SEL = ', #p02b' if pid == 'p02' else ''
     # motion over the clip's visible span
     if motion == "push":
-        tl.append(f'tl.fromTo("#{pid}i", {{scale:1}}, {{scale:1.10, duration:{f(dur)}, ease:"none", immediateRender:false}}, {f(start)});')
+        tl.append(f'tl.fromTo("#{pid}i{SEL}", {{scale:1}}, {{scale:1.10, duration:{f(dur)}, ease:"none", immediateRender:false}}, {f(start)});')
     elif motion == "pan_lr":   # view moves left -> right, so the image slides left
-        tl.append(f'tl.fromTo("#{pid}i", {{x:{PAN}}}, {{x:{-PAN}, duration:{f(dur)}, ease:"none", immediateRender:false}}, {f(start)});')
+        tl.append(f'tl.fromTo("#{pid}i{SEL}", {{x:{PAN}}}, {{x:{-PAN}, duration:{f(dur)}, ease:"none", immediateRender:false}}, {f(start)});')
     else:                       # pan_rl
-        tl.append(f'tl.fromTo("#{pid}i", {{x:{-PAN}}}, {{x:{PAN}, duration:{f(dur)}, ease:"none", immediateRender:false}}, {f(start)});')
+        tl.append(f'tl.fromTo("#{pid}i{SEL}", {{x:{-PAN}}}, {{x:{PAN}, duration:{f(dur)}, ease:"none", immediateRender:false}}, {f(start)});')
     # label + big line (one block per scene)
     inner = f'<span class="pill">{label}</span>'
     if line:
@@ -101,7 +104,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:#0A1440; 
 .pill {{ display:inline-block; background:#F5B400; color:#0A1440; font-weight:700; font-size:38px; line-height:1; letter-spacing:.05em; padding:15px 28px 13px; border-radius:44px; box-shadow:0 8px 22px rgba(10,20,64,.45); }}
 .big {{ margin-top:18px; font-weight:700; font-size:70px; line-height:1.1; color:#fff; text-shadow:0 4px 18px rgba(10,20,64,.85), 0 0 3px rgba(10,20,64,.9); text-wrap:balance; }}
 .cap {{ position:absolute; left:90px; width:900px; bottom:520px; z-index:41; text-align:center; visibility:hidden; opacity:0; }}
-.cap span {{ display:block; font-weight:600; font-size:52px; line-height:1.22; color:#fff; text-shadow:0 3px 14px rgba(10,20,64,.9), 0 0 4px rgba(10,20,64,.9); text-wrap:balance; }}
+.cap span {{ display:inline-block; max-width:900px; background:rgba(10,20,64,.7); padding:18px 28px; border-radius:16px; font-weight:600; font-size:52px; line-height:1.22; color:#fff; text-wrap:balance; }}
 #end {{ position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:50; opacity:0; background:linear-gradient(180deg,#0A1440 0%,#1B2F8C 100%); }}
 #stack {{ position:absolute; left:90px; width:900px; top:520px; display:flex; flex-direction:column; align-items:center; text-align:center; }}
 #e1 img {{ display:block; width:260px; height:260px; border-radius:50%; box-shadow:0 12px 36px rgba(0,0,0,.35); }}

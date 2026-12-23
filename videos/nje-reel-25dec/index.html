@@ -12,7 +12,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1440; }
 .pill { display:inline-block; background:#F5B400; color:#0A1440; font-weight:700; font-size:38px; line-height:1; letter-spacing:.05em; padding:15px 28px 13px; border-radius:44px; box-shadow:0 8px 22px rgba(10,20,64,.45); }
 .big { margin-top:18px; font-weight:700; font-size:70px; line-height:1.1; color:#fff; text-shadow:0 4px 18px rgba(10,20,64,.85), 0 0 3px rgba(10,20,64,.9); text-wrap:balance; }
 .cap { position:absolute; left:90px; width:900px; bottom:520px; z-index:41; text-align:center; visibility:hidden; opacity:0; }
-.cap span { display:block; font-weight:600; font-size:52px; line-height:1.22; color:#fff; text-shadow:0 3px 14px rgba(10,20,64,.9), 0 0 4px rgba(10,20,64,.9); text-wrap:balance; }
+.cap span { display:inline-block; max-width:900px; background:rgba(10,20,64,.7); padding:18px 28px; border-radius:16px; font-weight:600; font-size:52px; line-height:1.22; color:#fff; text-wrap:balance; }
 #end { position:absolute; left:0; top:0; width:1080px; height:1920px; z-index:50; opacity:0; background:linear-gradient(180deg,#0A1440 0%,#1B2F8C 100%); }
 #stack { position:absolute; left:90px; width:900px; top:520px; display:flex; flex-direction:column; align-items:center; text-align:center; }
 #e1 img { display:block; width:260px; height:260px; border-radius:50%; box-shadow:0 12px 36px rgba(0,0,0,.35); }
@@ -27,16 +27,16 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#0A1440; }
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="23.0" data-width="1080" data-height="1920" data-fps="30">
 <div id="p01" class="clip ph" data-start="0.000" data-duration="3.000" data-track-index="0" style="z-index:1"><img id="p01i" src="assets/raw/p01.jpg" width="1440" height="1920" style="left:-180px;top:0px" alt="" /><div class="grad"></div></div>
-<div id="p02" class="clip ph" data-start="2.700" data-duration="4.900" data-track-index="1" style="z-index:2"><img id="p02i" src="assets/raw/p02.jpg" width="2552" height="1920" style="left:-736px;top:0px" alt="" /><div class="grad"></div></div>
+<div id="p02" class="clip ph" data-start="2.700" data-duration="4.900" data-track-index="1" style="z-index:2"><img id="p02i" src="assets/raw/p02.jpg" width="2552" height="1920" style="left:-736px;top:0px" alt="" /><img id="p02b" src="assets/raw/p02.jpg" width="2552" height="1920" style="left:-736px;top:0px;filter:blur(6px);clip-path:inset(72.27% 60.00% 23.36% 34.38% round 6px)" alt="" /><div class="grad"></div></div>
 <div id="p03" class="clip ph" data-start="7.300" data-duration="2.450" data-track-index="2" style="z-index:3"><img id="p03i" src="assets/raw/p03.jpg" width="1080" height="2339" style="left:0px;top:-210px" alt="" /><div class="grad"></div></div>
 <div id="p04" class="clip ph" data-start="9.450" data-duration="2.900" data-track-index="3" style="z-index:4"><img id="p04i" src="assets/raw/p04.jpg" width="4158" height="1920" style="left:-1539px;top:0px" alt="" /><div class="grad"></div></div>
 <div id="p05" class="clip ph" data-start="12.050" data-duration="4.100" data-track-index="4" style="z-index:5"><img id="p05i" src="assets/raw/p05.jpg" width="3413" height="1920" style="left:-1166px;top:0px" alt="" /><div class="grad"></div></div>
 <div id="p06" class="clip ph" data-start="15.850" data-duration="4.800" data-track-index="5" style="z-index:6"><img id="p06i" src="assets/raw/p06.jpg" width="3413" height="1920" style="left:-1166px;top:0px" alt="" /><div class="grad"></div></div>
-<div id="lab0" class="lab"><span class="pill">SINCE 2008</span><div class="big">Every ship we unload is a promise kept.</div></div>
+<div id="lab0" class="lab"><span class="pill">SINCE 2008</span></div>
 <div id="lab1" class="lab"><span class="pill">800+ SHIPS</span></div>
 <div id="lab2" class="lab"><span class="pill">24/7 TECHNICAL TEAM</span></div>
 <div id="lab3" class="lab"><span class="pill">14 AUTO REMOTE CONTROL GRABS</span></div>
-<div id="lab4" class="lab"><span class="pill">TECHNICIAN INCLUDED</span><div class="big">At no extra cost</div></div>
+<div id="lab4" class="lab"><span class="pill">TECHNICIAN INCLUDED</span></div>
 <div id="lab5" class="lab"><span class="pill">BUY · RENT · SERVICE</span></div>
 <div id="cap0" class="cap"><span>Every ship we unload is a promise kept.</span></div>
 <div id="cap1" class="cap"><span>Since 2008, our team has worked on more than 800 ships.</span></div>
@@ -65,7 +65,7 @@ tl.fromTo("#lab0", {autoAlpha:0, y:40}, {autoAlpha:1, y:0, duration:0.35, ease:"
 tl.to("#lab0", {autoAlpha:0, duration:0.2, ease:"power1.in"}, 2.650);
 tl.set("#lab0", {autoAlpha:0}, 2.850);
 tl.fromTo("#p02", {opacity:0}, {opacity:1, duration:0.3, ease:"none", immediateRender:false}, 2.700);
-tl.fromTo("#p02i", {x:200}, {x:-200, duration:4.900, ease:"none", immediateRender:false}, 2.700);
+tl.fromTo("#p02i, #p02b", {x:200}, {x:-200, duration:4.900, ease:"none", immediateRender:false}, 2.700);
 tl.fromTo("#lab1", {autoAlpha:0, y:40}, {autoAlpha:1, y:0, duration:0.35, ease:"power2.out", immediateRender:false}, 3.000);
 tl.to("#lab1", {autoAlpha:0, duration:0.2, ease:"power1.in"}, 7.250);
 tl.set("#lab1", {autoAlpha:0}, 7.450);
